@@ -20,36 +20,67 @@ setInterval(tick,1000);
 const chapters = all('nav a[href^="#"]').map(a => [a, $(a.hash)]);
 const language = $('.language');
 const scenes = all('.scene');
+const header = $('.top');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const fallbackBodies = CSS.supports('animation-timeline:view()') ? null :
+  scenes.map(scene=>scene.querySelector('.sceneBody'));
 const progress = $('.progress');
-let navFrame = 0;
+let navFrame = 0, stops = [], scrollRange = 0;
 let lastSection = null;
+
+// The chapter boxes change on resize, not with every tick of the trackpad.
+// Measure the untransformed sections, never the animated content inside them.
+function measureScenes(){
+  const y = scrollY;
+  stops = scenes.map(el=>{
+    const rect = el.getBoundingClientRect();
+    const active = chapters.find(([,section])=>section.contains(el))?.[0];
+    return {top:y+rect.top, bottom:y+rect.bottom, active};
+  });
+  scrollRange = Math.max(0,document.documentElement.scrollHeight-innerHeight);
+  scheduleNav();
+}
+function currentScene(){
+  const mid = scrollY+innerHeight/2;
+  const index = stops.findIndex(stop=>stop.bottom>mid);
+  return index<0 ? stops.length-1 : index;
+}
 function updateNav(){
   navFrame = 0;
-  const y = Math.max(0, scrollY);
-  $('.top').classList.toggle('scrolled',y>48);
-  const total = document.documentElement.scrollHeight - innerHeight;
-  const active = chapters.filter(([,section]) => section.getBoundingClientRect().top < innerHeight * .48).pop()?.[0];
-  const scene = scenes.find(el=>el.getBoundingClientRect().bottom > innerHeight*.5);
-  const hash = scene && scene.id!=='about' ? '#'+scene.id : '';
+  const y = Math.max(0,scrollY);
+  const index = currentScene();
+  const active = stops[index].active;
+  const hash = index ? '#'+scenes[index].id : '';
+  // Older browsers tie the entrance to the same scroll position as the nav.
+  // Nothing should continue to slide into place after the page has stopped.
+  fallbackBodies?.forEach((body,i)=>{
+    if(!body)return;
+    const remaining = reduceMotion.matches ? 0 :
+      Math.max(0,Math.min(1,(stops[i].top-y-innerHeight*.06)/(innerHeight*.94)));
+    body.style.opacity=remaining ? String(1-.88*remaining) : '';
+    body.style.transform=remaining ? 'translateY('+remaining*26+'px)' : '';
+  });
+  header.classList.toggle('scrolled',y>48);
   if (language.hash!==hash) language.hash=hash;
   if(lastSection !== active){
     lastSection?.removeAttribute('aria-current');
     active?.setAttribute('aria-current','location');
     lastSection = active;
   }
-  progress.style.transform = 'scaleX(' + (total>0?Math.min(y/total,1):0) + ')';
+  progress.style.transform = 'scaleX(' + (scrollRange?Math.min(y/scrollRange,1):0) + ')';
 }
 function scheduleNav(){
-  if(!navFrame) navFrame = requestAnimationFrame(updateNav);
+  if(!navFrame) navFrame=requestAnimationFrame(updateNav);
 }
 addEventListener('scroll',scheduleNav,{passive:true});
-addEventListener('resize',scheduleNav);
-addEventListener('pageshow',scheduleNav);
-updateNav();
+addEventListener('resize',measureScenes);
+addEventListener('pageshow',measureScenes);
+const sceneSizes = new ResizeObserver(measureScenes);
+scenes.forEach(el=>sceneSizes.observe(el,{box:'border-box'}));
+measureScenes();
 
 // A short mouse-wheel tick otherwise snaps back to the very same panel.
 // Leave touch inertia, scrolling within tall sections, and dialogs to the browser.
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let lastWheel = -Infinity, distance = 0, destination = null;
 addEventListener('wheel',event=>{
   if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
@@ -63,46 +94,38 @@ addEventListener('wheel',event=>{
   const newGesture = reverse || now-lastWheel > 150;
   lastWheel = now;
   if (newGesture) distance = 0;
-  if (destination) {
-    // Swallow the inertial tail of the same gesture, but allow a reversal.
-    const rect = destination.getBoundingClientRect();
-    const settled = Math.abs(rect.top)<2 || Math.abs(rect.bottom-innerHeight)<2;
-    if (!reverse && (!newGesture || !settled)) {
+  if (destination!==null && !reverse) {
+    // Ignore momentum, without a layout read or a new scroll for each event.
+    const stop=stops[destination];
+    const settled=Math.abs(stop.top-scrollY)<2 || Math.abs(stop.bottom-scrollY-innerHeight)<2;
+    if (!newGesture || (!settled && currentScene()!==destination)) {
       event.preventDefault();
       return;
     }
   }
-  const index = destination && reverse ? scenes.indexOf(destination) :
-    scenes.findIndex(el=>el.getBoundingClientRect().bottom > innerHeight/2);
+  const index = destination!==null && reverse ? destination : currentScene();
   destination = null;
-  const next = scenes[index+direction];
-  if (!next || index<0) return;
-  const current = scenes[index].getBoundingClientRect();
-  if (current.height > innerHeight+1 &&
-      (direction>0 ? current.bottom>innerHeight+1 : current.top < -1)) return;
+  const next = index+direction;
+  if (!scenes[next]) return;
+  const current = stops[index];
+  if (current.bottom-current.top > innerHeight+1 &&
+      (direction>0 ? current.bottom>scrollY+innerHeight+1 : current.top<scrollY-1)) return;
   event.preventDefault();
   distance += event.deltaY * (event.deltaMode===1 ? 16 : event.deltaMode===2 ? innerHeight : 1);
   if (Math.abs(distance)<24) return;
   destination = next;
-  next.scrollIntoView({behavior:'smooth',block:direction>0?'start':'end'});
+  const tall = stops[next].bottom-stops[next].top>innerHeight+1;
+  scenes[next].scrollIntoView({behavior:'smooth',block:direction<0 && tall?'end':'start'});
 },{passive:false});
 function resetWheel(){
+  lastWheel = -Infinity;
   destination = null;
   distance = 0;
 }
 for (const type of ['pointerdown','keydown','resize','pageshow']) addEventListener(type,resetWheel);
 
-// Browsers without scroll timelines still get a repeatable, short transition.
-if (!CSS.supports('animation-timeline:view()') && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting||reduceMotion.matches||!target.animate) continue;
-      target.animate([{opacity:.4,transform:'translateY(26px)'},{opacity:1,transform:'none'}],
-        {duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
-    }
-  },{threshold:.18});
-  all('.sceneBody').forEach(el=>observer.observe(el));
-}
+reduceMotion.addEventListener('change',scheduleNav);
+
 $('#copy').onclick = async () => {
   const prompt = $('#prompt');
   const notice = $('#notice');

@@ -190,16 +190,22 @@ const play=figure.querySelector('button'), seek=figure.querySelector('input');
 const en=document.documentElement.lang==='en';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frozen=reduced.matches, t=frozen?12.5:0, frame, previous, visible=false, dragging=false;
+let scrolling=false, resumeTimer, sliderStep=-1;
 function redraw(){
   draw(ctx,canvas.width,canvas.height,t,en);
+  const step=Math.round(t/Number(seek.step));
+  if(step===sliderStep)return;
+  sliderStep=step;
   seek.value=t;
   seek.style.setProperty('--elapsed',(t*100/duration)+'%');
 }
 function resize(){
   const dpr=Math.min(3,devicePixelRatio||1);
-  canvas.width=Math.round(canvas.clientWidth*dpr);
-  canvas.height=Math.round(canvas.clientHeight*dpr);
-  if(canvas.width&&canvas.height) redraw();
+  const width=Math.round(canvas.clientWidth*dpr),height=Math.round(canvas.clientHeight*dpr);
+  if(!width||!height||(canvas.width===width && canvas.height===height))return;
+  canvas.width=width;
+  canvas.height=height;
+  redraw();
 }
 function tick(now){
   if(previous!==undefined)t=(t+Math.min(80,now-previous)/1000)%duration;
@@ -214,7 +220,7 @@ function sync(){
   play.setAttribute('aria-label',label);
   play.title=label;
   play.classList.toggle('stopped',frozen);
-  if(visible && !document.hidden && !frozen && !dragging && !document.querySelector('dialog[open]')){
+  if(visible && !scrolling && !document.hidden && !frozen && !dragging && !document.querySelector('dialog[open]')){
     frame=requestAnimationFrame(tick);
   }
 }
@@ -233,6 +239,23 @@ seek.addEventListener('keydown',e=>{
 reduced.addEventListener('change',()=>{
   frozen=reduced.matches;t=frozen?12.5:0;redraw();sync();
 });
+// Keep the last frame composited during the slide. Resume on the same frame
+// after native scrolling and snap have both ended, including on older WebKit.
+function settled(){
+  if(!scrolling)return;
+  clearTimeout(resumeTimer);
+  scrolling=false;
+  sync();
+}
+document.addEventListener('scroll',()=>{
+  if(!scrolling){
+    scrolling=true;
+    cancelAnimationFrame(frame);
+  }
+  clearTimeout(resumeTimer);
+  resumeTimer=setTimeout(settled,150);
+},{passive:true});
+document.addEventListener('scrollend',settled);
 document.addEventListener('visibilitychange',sync);
 document.querySelectorAll('dialog').forEach(el=>new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['open']}));
 new ResizeObserver(resize).observe(canvas);
