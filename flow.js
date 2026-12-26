@@ -22,7 +22,6 @@ const rows = [...new Set(run.cities)].map(city=>{
 }).sort((a,b)=>b.members.length-a.members.length||a.city-b.city);
 const bins=[];
 rows.forEach(({members},row)=>members.forEach((id,n)=>{bins[id]=[row,n]}));
-const counts=run.steps.map(({l})=>palette.map((_,g)=>[...l].filter(n=>Number(n)===g).length));
 
 function draw(ctx,w,h,t,en){
   // Draw in logical units; the same renderer drives both the page and the film.
@@ -30,16 +29,15 @@ function draw(ctx,w,h,t,en){
   ctx.save();
   const f=Math.min(w/440,h/320);
   ctx.scale(f,f);
-  const W=w/f,H=h/f, mid=H/2, L=4, R=W-4;
-  const compact=W<530;
-  const F=compact?16:Math.min(20,W/35+1);
-  const s=compact?15:Math.min(18,W/37+1);
+  const W=w/f,H=h/f, mid=H/2+14, L=4, R=W-4;
+  const F=19, s=17.5;
   const fade=(a,b)=>smooth((t-a)/(b-a));
-  const show=fade(0,.28)*(1-fade(14.55,15));
-  const gridIn=show*(1-fade(2.0,2.8));
-  const spinIn=fade(2.18,3.64);
-  const tint=fade(4.8,5.56);
-  const regroup=fade(9.94,11.42);
+  // The last beat returns the very same dots to their starting cells.
+
+  const gridIn=1-fade(1.78,2.18)+fade(14.73,15);
+  const spinIn=fade(2.06,3.58);
+  const tint=fade(4.78,5.56);
+  const regroup=fade(9.9,11.52);
   const scatter=spinIn*(1-regroup);
   const round=Math.max(0,Math.min(run.steps.length-1,t<6.85?(t-5.75)/1.1:1+(t-6.85)/.46));
   const n=Math.floor(round), step=run.steps[n], next=run.steps[n+1]||step;
@@ -60,164 +58,125 @@ function draw(ctx,w,h,t,en){
     ctx.globalAlpha=clip(alpha);ctx.strokeStyle=color;ctx.lineWidth=width;
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
   }
-  const title=en?['Input · Employment records','FAMD · Project into 3D','K-Means · Update centers','Destinations by group']:
-    ['导入就业记录','FAMD · 计算每条记录的坐标','K-Means · 分组并更新中心','按就业城市汇总各组人数'];
+  function ring(x,y,r,color,a,width=1.3){
+    if(a<=0)return;
+    ctx.globalAlpha=clip(a);ctx.strokeStyle=color;ctx.lineWidth=width;
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.stroke();
+  }
+  const title=en?['Records','FAMD','K-Means','Destinations']:
+    ['就业记录','FAMD 降维','K-Means 聚类','城市分布'];
   const city=en?['Shanghai','Beijing','Shenzhen','Hangzhou','Nanjing','Chengdu']:['上海','北京','深圳','杭州','南京','成都'];
-  const stops=[0,2.35,4.85,10.25,15];
-  const conclusion=fade(11.72,12.15);
+  const stops=[0,2.3,4.94,10.25,14.43];
   for(let i=0;i<4;i++){
-    const a=fade(stops[i],stops[i]+.32)*(1-fade(stops[i+1]-.28,stops[i+1]));
-    text('0'+(i+1),L,14,gold,s,'left',a,mono);
-    text(title[i],L+33,14,ivory,F,'left',a*(1-conclusion));
-    if(i===3&&conclusion>0){
-      const top=rows[0];
-      const group=top.members.filter(i=>final.l[i]==='1').length;
-      const line=en?'Shanghai · '+group+' of '+top.members.length+' in C1':
-        '上海 '+top.members.length+' 人，簇 1 占 '+group+' 人';
-      text(line,L+33,14,ivory,F,'left',a*conclusion);
-    }
+    const alpha=(i?fade(stops[i],stops[i]+.28):1)-fade(stops[i+1]-.24,stops[i+1])
+      +(i===0?fade(stops[4],stops[4]+.28):0);
+    text('0'+(i+1),L,15,gold,s,'left',alpha,mono);
+    text(title[i],L+33,15,ivory,F,'left',alpha);
   }
-  text(en?'240 simulated records':'240 条模拟数据',R,14,quiet,s,'right');
-  const leftWidth=W*.53;
-  const gap=Math.min(W*.0203,(H-115)/11);
-  const focus=fade(.22,1.42)*(1-fade(13.85,14.5));
-  const label=(en?'Design · ':'工程设计 · ')+run.input[2][2].toLocaleString('en-US');
+  text(en?'Simulated · '+total:'模拟数据 · '+total+' 人',R,15,quiet,s,'right');
 
+  // The featured row is the third sample in run.input; only its features are shown.
+  const gap=Math.min(W*.028,(H-80)/11);
+  const gridX=W*.66;
+  const labelX=gridX-9.5*gap-W*.085;
   if(gridIn>0){
-    const headers=en?['Role','Employer','CNY/mo']:['岗位','单位','月薪 / 元'];
-    const jobs=en?['Dev','Data','Product','Sales','Design','IT support']:['软件开发','数据分析','产品运营','市场营销','工程设计','技术支持'];
-    const types=en?['Private','Foreign','State','Public']:['民企','外企','国企','事业单位'];
-    const x=[L,W*.208,leftWidth], y=mid-88;
-    headers.forEach((label,i)=>text(label,x[i],y,quiet,s,i===2?'right':'left',gridIn));
-    const scan=fade(.12,.55);
-    for(let i=0;i<5;i++){
-      const [role,kind,salary]=run.input[i], yy=y+33*(i+1);
-      line(L,yy-17,leftWidth,yy-17,quiet,gridIn*.18);
-      const light=i===2?scan:0;
-      [jobs[role],types[kind],salary.toLocaleString('en-US')].forEach((value,j)=>{
-        text(value,x[j],yy,light>.5?gold:ivory,s,j===2?'right':'left',gridIn*(.74+.26*light),j===2?mono:font);
-      });
-    }
-    text(en?'One dot per graduate · Follow the ring':'每个点代表一名毕业生，跟随圆环看一条记录',W/2,H-17,quiet,s,'center',gridIn);
+    const pay=run.input[2][2].toLocaleString('en-US');
+    text(en?'Design':'工程设计',labelX,mid-17,ivory,F+1,'right',gridIn);
+    text((en?'Private · ¥':'民企 · ¥')+pay,labelX,mid+14,gold,en?Math.min(s,W/30):s,'right',gridIn);
   }
-  // Orthographic camera. Only the camera and the centers move during clustering.
-  const angle=-.82+1.43*fade(2.1,9.98), tilt=.26+.15*Math.sin(t*.66);
+
+  // Orthographic projection: keep the points fixed while the camera orbits.
+  const angle=-.87+1.51*fade(2,10.42), tilt=.235+.076*Math.sin(t*.66);
   const cos=Math.cos(angle),sin=Math.sin(angle),st=Math.sin(tilt),ct=Math.cos(tilt);
-  const scale=Math.min((H-92)/6.55,W/11.3);
+  const scale=Math.min((H-60)/5.8,W/7.5);
   const project=([x,y,z])=>{
     const depth=sin*x+cos*y;
-    return [W*.332+scale*(x*cos-y*sin),mid+3-scale*((z-.16)*ct+depth*st),depth*ct-z*st];
+    return [W*.5+scale*(x*cos-y*sin),mid-scale*((z-.16)*ct+depth*st+.39),depth*ct-z*st];
   };
+  const focusVector=run.points[focusId];
   if(scatter>0){
+    const floor=(x,y)=>project([x,y,-2.28]);
+    const edge=(a,b,color,alpha)=>line(a[0],a[1],b[0],b[1],color,alpha);
     for(let j=-3;j<=3;j++){
-      line(...project([j,-3,-2.28]).slice(0,2),...project([j,3,-2.28]).slice(0,2),quiet,.16*scatter);
-      line(...project([-3,j,-2.28]).slice(0,2),...project([3,j,-2.28]).slice(0,2),quiet,.16*scatter);
+      edge(floor(j,-3),floor(j,3),quiet,.14*scatter);
+      edge(floor(-3,j),floor(3,j),quiet,.14*scatter);
     }
-    for(const x of [-3,3])for(const y of [-3,3]){
-      const a=project([x,y,-2.28]),b=project([x,y,2.58]);
-      line(a[0],a[1],b[0],b[1],quiet,.12*scatter);
-    }
-    text(en?'Position reflects similarity across the three inputs':'岗位、单位类型和薪资共同决定点的位置',W/2,H-17,quiet,s,'center',scatter*(1-fade(4.8,5.25)));
+    // Project the marked point onto the base plane as the 3D plot appears.
+    const [x,y]=focusVector, foot=floor(x,y);
+    const guide=scatter*(1-tint);
+    edge(foot,floor(x,-3),gold,.42*guide);
+    edge(foot,floor(-3,y),gold,.42*guide);
+    edge(foot,project(focusVector),gold,.7*guide);
+    dot(foot[0],foot[1],2.6,gold,.85*guide);
   }
-  // Lloyd assigns first, then moves each center to the mean of its assigned points.
+
+  // Assign points to their nearest center, then move each center to the new mean.
   const prog=smooth((round-n-.3)/.7);
   const centers=step.c.map((p,i)=>project(p.map((v,j)=>mix(v,next.c[i][j],prog))));
-  const focusVector=run.points[focusId];
-  const distances=step.c.map((center,g)=>Math.hypot(...center.map((v,j)=>
-    mix(v,next.c[g][j],prog)-focusVector[j])));
-  const focusGroup=Number(step.l[focusId]);
-  const detail=fade(2.9,3.48)*(1-fade(9.76,10.22));
-  if(detail>0){
-    const x=W*.673, offset=mid-70;
-    text(label,x,offset,gold,s,'left',detail);
-    const titleA=en?'Coordinates':'三维坐标';
-    const titleB=en?'Center distance':'到各簇中心的距离';
-    text(titleA,x,offset+27,quiet,s,'left',detail*(1-fade(4.78,5.14)));
-    text(titleB,x,offset+27,quiet,s,'left',detail*fade(5.14,5.48));
-    palette.forEach((c,i)=>{
-      const yy=offset+62+i*31, active=i===focusGroup;
-      const rgb=active?c:quiet;
-      const xx=x+(compact?40:51);
-      text('F'+(i+1),x,yy,quiet,s,'left',detail*(1-fade(4.78,5.14)),mono);
-      text(focusVector[i].toFixed(3),R,yy,ivory,s,'right',detail*(1-fade(4.78,5.14)),mono);
-      text((en?'C':'簇 ')+i,x,yy,rgb,s,'left',detail*fade(5.14,5.48));
-      line(xx,yy,R-56,yy,quiet,.2*detail*fade(5.14,5.48),2);
-      line(xx,yy,mix(xx,R-56,distances[i]/3.6),yy,c,detail*fade(5.14,5.48)*(active?1:.55),3);
-      text(distances[i].toFixed(2),R,yy,rgb,s,'right',detail*fade(5.14,5.48),mono);
-    });
-  }
-  const legend=fade(5.25,5.56)*show;
-  if(legend>0){
-    const interval=W*.217;
-    palette.forEach((color,i)=>{
-      const x=L+5+i*interval;
-      dot(x,H-17,3.7,color,legend);
-      text((en?'C':'簇')+i+' · '+counts[n][i],x+11,H-17,color,s,'left',legend);
-    });
-    const label=round>=run.steps.length-1?
-      (en?'Silhouette ':'轮廓系数 ')+run.score.toFixed(3):
-      (en?'Iteration '+(n+1):'第 '+(n+1)+' 轮');
-    text(label,R,H-17,quiet,s,'right',legend);
-  }
-  const chartL=en?101:58, chartR=R-44;
+  const links=tint*(1-fade(9.47,10.12));
+  const chartL=en?Math.ceil(s*6.5):58, chartR=R-44;
   const dist=(chartR-chartL)/(rows[0].members.length-1);
-  const yRow=row=>mid+(row-2.5)*(H-112)/5;
-  if(regroup>0) rows.forEach(({city:id,members},j)=>{
-    const yy=yRow(j),a=regroup*show;
-    line(chartL-7,yy,chartR+6,yy,quiet,.16*a);
-    text(city[id],L,yy,ivory,s,'left',a);
-    text(String(members.length),R,yy,ivory,F,'right',a,mono);
+  const yRow=row=>mid+(row-(rows.length-1)/2)*(H-102)/(rows.length-1);
+  const chart=regroup*(1-fade(13.58,14.04));
+  if(chart>0)rows.forEach(({city:id,members},j)=>{
+    const yy=yRow(j);
+    line(chartL-7,yy,chartR+6,yy,quiet,.16*chart);
+    text(city[id],L,yy,ivory,s,'left',chart);
+    text(String(members.length),R,yy,ivory,F,'right',chart,mono);
   });
-  const colorIn=tint*(1-fade(14.45,15));
+
   const points=run.points.map((p,i)=>{
     const [x,y,z]=project(p);
-    const u=W*.79+(i%20-9.5)*gap, v=mid+(Math.floor(i/20)-5.5)*gap;
-    const enter=smooth((t-2.02-(i%20)/36)/1.27);
-    const toRow=smooth((t-9.92-bins[i][0]*.085)/1.12);
+    // Start the featured record at the near edge so its leader crosses no dots.
+    const cell=(i-focusId+5*20+total)%total;
+    const u=gridX+(cell%20-9.5)*gap, v=mid+(Math.floor(cell/20)-5.5)*gap;
+    const enter=smooth((t-2.02-(cell%20)/40)/1.25);
+    const [row,column]=bins[i];
+    const toRow=smooth((t-9.92-row*.085)/1.14);
+    const back=smooth((t-13.55-row*.048)/1.18);
     const g=Number(step.l[i]),color=palette[g];
-    const a=mix(mix(u,x,enter),chartL+dist*bins[i][1],toRow);
-    const b=mix(mix(v,y,enter),yRow(bins[i][0]),toRow);
+    const a=mix(mix(mix(u,x,enter),chartL+dist*column,toRow),u,back);
+    const b=mix(mix(mix(v,y,enter),yRow(row),toRow),v,back);
     const m=1+.075*z;
-    const r=mix(mix(Math.min(2.45,gap*.26),3.1*m,enter),Math.min(dist*.39,3.25),toRow);
-    const intensity=mix(.32+.66*smooth((t*1.24-i/total)*3),.85,enter);
-    return {a,b,z,r,g,color,intensity,changed:n>0&&step.l[i]!==run.steps[n-1].l[i]};
+    const startR=Math.min(3.25,gap*.24);
+    const r=mix(mix(mix(startR,3.6*m,enter),Math.min(dist*.39,3.35),toRow),startR,back);
+    const old=n?Number(run.steps[n-1].l[i]):g;
+    const transfer=g!==old?1-smooth((round-n)/.3):0;
+    const pulse=g!==old?1-smooth((round-n)/.9):0;
+    return {a,b,r,g,color,old,transfer,pulse,paint:tint*(1-back)};
   });
-  const links=tint*(1-fade(9.47,10.12));
+  const marked=points[focusId];
   if(links>0){
     for(const pt of points){
       const c=centers[pt.g];
-      line(pt.a,pt.b,c[0],c[1],pt.color,links*(pt.changed ? .75 : .126),pt.changed?1.4:.85);
+      line(pt.a,pt.b,c[0],c[1],pt.color,links*(.108+.54*pt.pulse)*(1-pt.transfer),.8+pt.pulse*.45);
+    }
+    // Hand the highlighted record over to its new center as the cluster changes.
+    const {a,b,g,old,transfer}=marked;
+    for(let i=0;i<centers.length;i++){
+      const [x,y]=centers[i],active=(i===g?1-transfer:0)+(i===old?transfer:0);
+      line(a,b,x,y,palette[i],.32*links);
+      line(a,b,x,y,ivory,links*active,1.55);
     }
   }
-  for(const {a,b,r,color,intensity,changed} of points){
-    if(tint>0&&regroup<1)dot(a,b,r*(changed?3.5:2.35),color,(changed ? .23 : .054)*links);
-    if(colorIn<1)dot(a,b,r,'#c2d7ed',intensity*(1-colorIn)*show);
-    if(colorIn>0)dot(a,b,r,color,intensity*colorIn*show);
+  for(const {a,b,r,color,old,pulse,transfer,paint} of points){
+    if(links>0)dot(a,b,r*(2.1+1.5*pulse),color,(.055+.18*pulse)*links);
+    if(paint<1)dot(a,b,r,'#c2d7ed',.85*(1-paint));
+    if(transfer>0)dot(a,b,r,palette[old],.9*transfer);
+    if(paint>0)dot(a,b,r,color,.9*paint*(1-transfer));
   }
   if(links>0)centers.forEach(([x,y],i)=>{
     const c=palette[i];
-    dot(x,y,13,c,.16*links);dot(x,y,7.5,c,links);dot(x,y,5.8,'#101112',links);
-    line(x-3.3,y,x+3.3,y,ivory,links,1.6);line(x,y-3.3,x,y+3.3,ivory,links,1.6);
+    dot(x,y,15,c,.13*links);dot(x,y,8.5,c,links);dot(x,y,6.9,'#101112',links);
+    line(x-3.6,y,x+3.6,y,ivory,links,1.6);line(x,y-3.6,x,y+3.6,ivory,links,1.6);
   });
-  const marked=points[focusId];
-  // The ring follows the same row from the source matrix to its final city.
-  if(focus>0){
-    const radius=8.5+Math.sin(t*3.5)*.8;
-    const {a,b}=marked;
-    if(gridIn>0){
-      line(leftWidth+8,mid+11,leftWidth+18,mid+11,gold,focus*gridIn);
-      line(leftWidth+18,mid+11,leftWidth+32,b,gold,focus*gridIn);
-      line(leftWidth+32,b,a-radius,b,gold,focus*gridIn);
-    }
-    if(links>0){
-      const c=centers[focusGroup];
-      line(a,b,c[0],c[1],ivory,links*.9,1.55);
-    }
-    ctx.globalAlpha=focus;
-    ctx.beginPath();ctx.arc(a,b,radius,0,2*Math.PI);
-    ctx.strokeStyle=ivory;ctx.lineWidth=1.3;ctx.stroke();
-    dot(a,b,3.4,tint>0?palette[marked.g]:gold,focus);
-  }
+  // One record, one continuous path, including the return to the first frame.
+  const radius=9+.75*Math.sin(t*Math.PI*16/duration);
+  const {a,b}=marked;
+  if(gridIn>0)line(labelX+10,mid-gap*.5,a-radius,b,gold,gridIn);
+  ring(a,b,radius,'#101112',.66,3.2);
+  ring(a,b,radius,ivory,1);
+  dot(a,b,3.7,gold,1-marked.paint);
   ctx.restore();
 }
 
@@ -230,7 +189,7 @@ const canvas=figure.querySelector('canvas'), ctx=canvas.getContext('2d');
 const play=figure.querySelector('button'), seek=figure.querySelector('input');
 const en=document.documentElement.lang==='en';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let frozen=reduced.matches, t=frozen?12.5:.32, frame, previous, visible=false, dragging=false;
+let frozen=reduced.matches, t=frozen?12.5:0, frame, previous, visible=false, dragging=false;
 function redraw(){
   draw(ctx,canvas.width,canvas.height,t,en);
   seek.value=t;
@@ -263,7 +222,7 @@ play.onclick=()=>{
   if(frozen && reduced.matches && t===12.5)t=0;
   frozen=!frozen;sync();
 };
-seek.addEventListener('input',()=>{t=Math.max(.32,Math.min(duration-.5,Number(seek.value)));redraw()});
+seek.addEventListener('input',()=>{t=Number(seek.value);redraw()});
 seek.addEventListener('pointerdown',()=>{dragging=true;sync()});
 for(const type of ['pointerup','pointercancel','lostpointercapture','blur']){
   seek.addEventListener(type,()=>{dragging=false;sync()});

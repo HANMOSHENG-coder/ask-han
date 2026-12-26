@@ -13,11 +13,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="viewer.js?v=7"></script>
 <script defer src="main.js?v=7"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=7"></script>
+<script defer src="flow.js?v=8"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -59,10 +59,9 @@
       <div class="heading" id="tech"><h2 id="projectTitle">工程项目</h2></div>
       <div class="mini" id="degree">
         <div class="research">
-          <div class="row"><h3>高校毕业生就业流向分析系统</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
-          <p>工作相似的毕业生，去了哪些城市？</p>
-          <p>用 FAMD 和 <span class="together">K-Means</span> 按岗位、单位类型和薪资分组，再比较各组的就业城市。</p>
-          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">查看运行界面 ↗</button>
+          <h3>毕业生就业流向分析</h3>
+          <p>按岗位、单位类型和月薪聚类。</p>
+          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">运行截图 ↗</button>
           <div class="reports" hidden>
               <img hidden loading="lazy" src="images/flow-report.webp" alt="聚类分析报告">
               <img hidden loading="lazy" src="images/flow-scatter.webp" alt="三维散点图">
@@ -71,7 +70,7 @@
           </div>
         </div>
         <figure class="flow">
-          <canvas role="img" aria-label="以 240 条模拟记录回放 FAMD 与 K-Means。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。">以 240 条模拟记录回放 FAMD 与 K-Means。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。</canvas>
+          <canvas role="img" aria-label="圆环标记一名毕业生。240 条模拟记录按岗位、单位类型和月薪经 FAMD 降维、K-Means 聚类，再按城市统计。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。">圆环标记一名毕业生。240 条模拟记录按岗位、单位类型和月薪经 FAMD 降维、K-Means 聚类，再按城市统计。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。</canvas>
           <div class="playhead">
             <button type="button" aria-label="暂停动画"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10"/><path class="resume" d="M4 2l9 6-9 6z"/></svg></button>
             <input aria-label="演示进度（秒）" type="range" min="0" max="15" value="0" step="0.05">
@@ -79,16 +78,14 @@
         </figure>
       </div>
       <div class="mini" id="router">
-        <div class="row"><h3>iOS 家庭网络组件</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
-        <p>在手机桌面查看路由器状态和剩余流量。</p>
+        <div class="row"><h3>iOS 家庭网络组件</h3><code>Scriptable · OpenWrt</code></div>
       </div>
       <div class="mini" id="kit">
-        <div class="row"><h3>PDF → Markdown 自动化</h3><code>Python · Codex Skill · Obsidian</code></div>
-        <p>批量解析 PDF，自动分章并标出疑似遗漏的段落和公式。已处理 <b>50 余份</b>资料，可用于 RAG 文档预处理。</p>
+        <div class="row"><h3>PDF → Markdown</h3><code>Codex · RAG 预处理</code></div>
+        <p>自动分章、查漏，已处理 <b>50 余份</b>资料。</p>
         <div class="tools">
           <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">下载 Skill <svg class="down"><use href="#arrow"/></svg></a>
-          <button class="lineLink" id="copy">复制试用指令</button>
-          <span>离线示例无需密钥</span>
+          <button class="lineLink" id="copy">复制指令</button>
         </div>
         <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
       </div>

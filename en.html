@@ -13,11 +13,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="viewer.js?v=7"></script>
 <script defer src="main.js?v=7"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=7"></script>
+<script defer src="flow.js?v=8"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -59,10 +59,9 @@
       <div class="heading" id="tech"><h2 id="projectTitle">Software projects</h2></div>
       <div class="mini" id="degree">
         <div class="research">
-          <div class="row"><h3>Graduate employment dashboard</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
-          <p>Where do similar jobs take graduates?</p>
-          <p>I used FAMD and K-Means to group graduates by role, employer type and pay, then compared cities.</p>
-          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">See the dashboard ↗</button>
+          <h3>Graduate destinations</h3>
+          <p>Grouped by role, employer type and pay.</p>
+          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">Screenshots ↗</button>
           <div class="reports" hidden>
               <img hidden loading="lazy" src="images/flow-report.webp" alt="Analysis report">
               <img hidden loading="lazy" src="images/flow-scatter.webp" alt="3D projection">
@@ -71,7 +70,7 @@
           </div>
         </div>
         <figure class="flow">
-          <canvas role="img" aria-label="FAMD and K-Means on 240 simulated records. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.">FAMD and K-Means on 240 simulated records. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.</canvas>
+          <canvas role="img" aria-label="The ring follows one of 240 simulated records through FAMD, K-Means and a final breakdown by city. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.">The ring follows one of 240 simulated records through FAMD, K-Means and a final breakdown by city. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.</canvas>
           <div class="playhead">
             <button type="button" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10"/><path class="resume" d="M4 2l9 6-9 6z"/></svg></button>
             <input aria-label="Animation time in seconds" type="range" min="0" max="15" value="0" step="0.05">
@@ -79,16 +78,14 @@
         </figure>
       </div>
       <div class="mini" id="router">
-        <div class="row"><h3>Home network widget for iOS</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
-        <p>Router status and data left, at a glance.</p>
+        <div class="row"><h3>iOS network widget</h3><code>Scriptable · OpenWrt</code></div>
       </div>
       <div class="mini" id="kit">
-        <div class="row"><h3>PDF → Markdown automation</h3><code>Python · Codex Skill · Obsidian</code></div>
-        <p>I automated chapter exports for <b>50+ PDFs</b> and flagged possible omissions for review.</p>
+        <div class="row"><h3>PDF → Markdown</h3><code>Codex · RAG prep</code></div>
+        <p>Split <b>50+ PDFs</b> by chapter and checked for gaps.</p>
         <div class="tools">
           <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">Download skill <svg class="down"><use href="#arrow"/></svg></a>
           <button class="lineLink" id="copy">Copy prompt</button>
-          <span>Offline demo</span>
         </div>
         <textarea readonly hidden id="prompt" aria-label="Demo prompt">Extract the attached Han-PDF-Skill.zip into a separate directory. Read README.md and the code. Install the dependencies in a Python 3.12 virtual environment. Run only the local mock example in demo.py. Do not upload files or call cloud services. Open notes/index.md and show the chapter notes and review checklist, including source page numbers for any possible omissions.</textarea><div id="notice" role="status"></div>
       </div>
