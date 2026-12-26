@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101112">
+<meta name="description" content="我是韩享，住在上海。这里是我做的 AI 工具、带过的社团、和朋友一起做的生意，以及一些在山里拍到的星星。">
+<meta property="og:title" content="HAN XIANG · 韩享的个人档案">
+<meta property="og:description" content="从一份 PDF 到一场月全食，看看我把时间花在了哪里。">
+<meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/orion-sm.webp">
+<meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/">
+<title>韩享 HAN XIANG — Ask Han</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.3 -.59 -.11 1 0"/></filter>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M11 2Q11 13 22 13Q11 13 11 24Q11 13 0 13Q11 13 11 2M20 0Q20 4 24 4Q20 4 20 8Q20 4 16 4Q20 4 20 0" stroke="none" fill="currentColor"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+<a class="skip" href="#about">跳过封面</a>
+<header class="top">
+  <a class="logo" href="#home" aria-label="韩享，回到首页"><img style="filter:url(#ink)" src="images/sign.webp" width="84" height="60" alt="韩享"></a>
+  <nav aria-label="章节" id="chapters">
+    <a href="#about">关于我</a><a href="#projects">项目</a><a href="#stories">经历</a><a href="#photos">影像</a>
+  </nav>
+  <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+  <button id="hamburger" aria-expanded="false" aria-controls="chapters" aria-label="开关导航"><span></span><span></span></button>
+</header>
+<main>
+  <section class="hero" id="home" aria-label="韩享的个人档案">
+    <div class="scenery">
+     <picture><source media="(max-width: 700px)" srcset="images/orion-sm.webp"><img class="sky" src="images/orion.webp" fetchpriority="high" alt="猎户座下，车与人站在山脊上"></picture>
+    </div>
+    <div class="intro">
+      <div class="eyebrow geo"><span class="dot"></span>SHANGHAI, CN <i></i> <time id="time">UTC+8</time></div>
+      <h1>HAN XIANG</h1>
+      <p>我是韩享，做 AI 工具，也去山里拍星星。</p>
+    </div>
+    <div class="heroBar">
+      <a class="descend" href="#about"><span><svg class="down"><use href="#arrow"/></svg></span>向下探索</a>
+      <div class="carousel" aria-label="封面摄影">
+        <button class="see" data-photo="orion" aria-live="polite"><span>猎户座下</span> <svg><use href="#expand"/></svg></button>
+        <div class="meter"><b>01</b><i></i>03</div>
+        <button class="circle" data-dir="-1" aria-label="上一张封面"><svg class="back"><use href="#arrow"/></svg></button>
+        <button class="circle" data-dir="1" aria-label="下一张封面"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="about" class="wrap about">
+    <div class="aboutPic"><img loading="lazy" src="images/field.webp" width="640" height="960" alt="我在山下的观景台架起相机"><small>HAN XIANG &nbsp; / &nbsp; ON LOCATION</small></div>
+    <div>
+      <div class="eyebrow label">01 &nbsp; / &nbsp; ABOUT ME</div>
+      <h2>你好，我是韩享<span>。</span></h2>
+      <p>我在太原理工大学读软件工程。读书那几年，一有空，我就带着相机往山里跑。</p>
+      <p>想拍清楚行星，我就去翻设备手册、逛论坛，和社团的朋友攒出一套拍摄系统。复习时嫌翻 PDF 太麻烦，我又借助 AI，把几十份教材和讲义整理进了自己的知识库。</p>
+      <p>我喜欢把自己刚琢磨明白的东西讲给别人听。这里收了几件我亲手做过的事，还有一些值得熬夜的风景。</p>
+      <button class="lineLink" data-ask><svg class="star"><use href="#spark"/></svg>问问我做过什么 <svg class="angle"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <section id="projects" class="wrap chapter">
+    <div class="eyebrow label">02 &nbsp; / &nbsp; PROJECTS</div>
+    <h2>做给自己用的工具</h2>
+    <div class="projects">
+      <button class="project" data-case="pdf">
+        <div class="art pageArt" aria-hidden="true">
+          <div class="miniPage"><small>PAGE &nbsp;03 / 03</small><strong>1.2 &nbsp;Beta</strong><em></em><em></em><em></em><span>1 + 1 = 2</span><em></em></div>
+          <div class="audit"><small>OBSIDIAN &nbsp; / &nbsp; 校读报告</small><div>章节匹配 <b>2 / 2</b></div><div>疑似缺失 <b>2 处</b></div></div>
+        </div>
+        <div class="projectName">PDF 解析与知识库整理 <svg class="angle"><use href="#arrow"/></svg></div>
+        <p>章节对上了，公式却少了。怎么找到漏掉的那一行？</p><small>PYTHON &nbsp; / &nbsp; MINERU &nbsp; / &nbsp; CODEX</small>
+      </button>
+      <button class="project" data-case="router">
+        <div class="art network" aria-hidden="true"><div><img src="images/router.webp" loading="lazy" alt=""></div></div>
+        <div class="projectName">手机上的家庭网络面板 <svg class="angle"><use href="#arrow"/></svg></div>
+        <p>把藏在路由器后台的几个常用操作，放到手机桌面上。</p><small>OPENWRT &nbsp; / &nbsp; SCRIPTABLE &nbsp; / &nbsp; iOS</small>
+      </button>
+    </div>
+    <button class="degree" data-case="degree"><span>本科毕业设计</span><strong>毕业生就业流向聚类分析与可视化</strong><svg class="angle"><use href="#arrow"/></svg></button>
+  </section>
+  <section class="chapter wrap" id="stories">
+    <div class="eyebrow label">03 &nbsp; / &nbsp; FIELD NOTES</div>
+    <h2>和一群人做的事</h2>
+    <div class="notes">
+      <article id="birds"><img loading="lazy" src="images/bird.webp" alt="枝条和红果间的一只小鸟，韩享摄">
+        <div class="copy">
+          <small>校园媒体 &nbsp; / &nbsp; 学生通讯社副社长</small>
+          <h3>校园里的鸟，能让多少人停下来？</h3>
+          <p>在太原理工拍了一年鸟，我攒下数万张照片。赶上爱鸟周，我提议做一期可以听的校园图鉴，让同学们从一声熟悉的鸟鸣，认出每天路过的邻居。</p>
+          <p>我负责选题、统筹、主要影像素材和鸟类知识核对。十余位同学花了两三周，把图文、视频和鸟鸣编在一起。校官微专题阅读量超过 10 万，悦见工作室的作品入选人民网 2023 年高校优秀校园新闻作品。</p>
+          <div class="sources"><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读《进来！“鸟”解一下》↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
+        </div>
+      </article>
+      <article id="club" class="textOnly">
+        <div class="numbers"><b>07</b><em>个周末</em><small>2022 — 2024 &nbsp; / &nbsp; 清泽天文社</small></div>
+        <div class="copy">
+          <small>天文科普 &nbsp; / &nbsp; 连任两届社长</small>
+          <h3>把拍星星这件事教给新手</h3>
+          <p>刚进社团时，我们主要用眼睛看星星。我申请了约 6,000 元预算，选配经纬仪、主镜和行星相机，搭起社里第一套行星摄影系统。</p>
+          <p>有了设备，我又从头编讲义，用七个周末，从行星摄影讲到深空摄影。最开心的是，后来有同学自己拍出了作品。</p>
+          <p>两届任期里，我和 3 至 7 人的管理团队招了约 200 名新成员，建立了器材借还制度。社团获评校级十佳社团。</p>
+        </div>
+      </article>
+      <article id="studio" class="textOnly">
+        <div class="numbers delta"><b>Δ</b><em>Delta Studio</em><small>2022 — 2024 &nbsp; / &nbsp; 太原</small></div>
+        <div class="copy">
+          <small>校园创业 &nbsp; / &nbsp; 摄影工作室创始人</small>
+          <h3>同学们订毕业照时，在担心什么？</h3>
+          <p>大家最难判断的是，样片好看，轮到自己能不能也拍好。我和两位朋友办了工作室，把摄影平台签约经历作为合作门槛，在预约时就讲清楚服装、路线和交付时间。</p>
+          <p>我做广告、定价、接单，也拿相机拍。学士服零租一套要 8 至 15 元，我找到长期合作的供应商，按每套 2 至 3 元租。我们把班级套餐定在 1,300 元左右，两周内交片。</p>
+          <p>回头看，发在微博上的广告带来的订单很少，真正让生意做下去的是熟人和老客户的介绍。</p>
+        </div>
+      </article>
+      <article id="brand">
+        <img src="images/power.webp" loading="lazy" alt="摄影器材包里的蓝色酷态科移动电源，韩享摄">
+        <div class="copy">
+          <small>商业摄影 &nbsp; / &nbsp; 酷态科内容合作</small>
+          <h3>一晚的银河，要用多少电？</h3>
+          <p>在山西荷叶坪等云海时，大雾把山顶整个罩住了。镜头结了露，得靠除雾带加热。等到雾散，能拍的时间只有一小会儿。</p>
+          <p>给酷态科拍产品图时，我把移动电源和自己的摄影器材放在一起，又把相机、赤道仪和除雾带的供电经验写进拍摄手记。</p>
+          <button class="lineLink" data-photo="mist">看那晚的银河 <svg class="angle"><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap chapter" id="photos">
+    <div class="eyebrow label">04 &nbsp; / &nbsp; PHOTOGRAPHY</div>
+    <h2>值得熬夜的风景</h2>
+    <div class="feature" id="eclipse">
+      <button class="photo" data-photo="moon"><img loading="lazy" src="images/moon.webp" alt="大同古城墙乾楼上空的月全食轨迹"><svg><use href="#expand"/></svg></button>
+      <div class="copy">
+        <small>2025.09.07 — 08 &nbsp; / &nbsp; 山西 · 大同</small>
+        <h3>谁的金箍棒遗落人间？</h3>
+        <p>从夜晚到凌晨，我在大同古城墙乾楼前拍下月全食。把不同时间的月亮叠在一张画面里，一根两端发亮的「金箍棒」就这样斜挂在城楼上。</p>
+        <p>同一个晚上，母校的同学们在直播这场月食。我毕业离校了，开播前帮忙联系校党委宣传部、山西省科技馆和山西天文学会，直播交给了学弟学妹。</p>
+        <p>几个月后，新华社在元宵月食的报道中用了这张照片。</p>
+        <a class="lineLink" href="https://www.xinhuanet.com/tech/20260302/52a43e2e562f4b47b23cedcd98c83e03/c.html" target="_blank" rel="noopener">查看新华网署名原文 <svg class="angle"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="byline">我也在小红书和抖音分享拍星的过程，加入了星联 CSVA 星海讲师团。2025 年，星球研究所主动联系我，购买了一份摄影素材。</p>
+    <div class="prints">
+      <button data-photo="dish" class="photo"><img loading="lazy" src="images/dish.webp" alt="乌鲁木齐南山天文台"><span>南山天文台</span></button>
+      <button data-photo="comet" class="photo"><img loading="lazy" src="images/comet.webp" alt="库伦淖尔上空的彗星"><span>紫金山–阿特拉斯彗星</span></button>
+      <button data-photo="forest" class="photo"><img loading="lazy" src="images/forest.webp" alt="新疆禾木的星空之门"><span>星空之门</span></button>
+      <button data-photo="nebula" class="photo"><img loading="lazy" src="images/nebula.webp" alt="猎户座大星云"><span>猎户座大星云</span></button>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="contact">
+  <div class="eyebrow label">05 &nbsp; / &nbsp; GET IN TOUCH</div>
+  <div class="ending"><h2>有想聊的，来找我。</h2><button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button></div>
+  <p>我在小红书叫「还想去拍星」，欢迎私信。</p>
+  <div class="sources"><a href="https://www.xiaohongshu.com/user/profile/612496dd0000000001002c92" target="_blank" rel="noopener">小红书 ↗</a><a href="https://github.com/HANMOSHENG-coder" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="credit"><span>© 韩享 HAN XIANG</span><a href="#home">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div>
+</footer>
+<dialog id="reader" aria-labelledby="articleTitle"><div class="modalTop"><small>HAN XIANG &nbsp; / &nbsp; PROJECTS</small><button class="circle" data-close aria-label="关闭项目"><svg><use href="#exit"/></svg></button></div><div id="article"></div></dialog>
+<dialog id="viewer" aria-label="影像展厅">
+  <button class="circle exit" data-close aria-label="退出展厅"><svg><use href="#exit"/></svg></button>
+  <div class="canvas"><img alt="" id="fullImage"></div>
+  <div class="controls"><div><small id="photoIndex"></small><h3 id="photoTitle"></h3></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<dialog id="assistant" aria-labelledby="askTitle">
+  <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="关闭问答"><svg><use href="#exit"/></svg></button></div>
+  <div class="chat">
+    <h2>想了解我哪一面？</h2><p>输入问题，查找我的公开经历。回答来自预先整理的档案，只在浏览器里匹配关键词。</p>
+    <div class="topics"><button>做过哪些 AI 项目？</button><button>带过团队吗？</button><button>月食是怎么拍的？</button><button>有商业合作经验吗？</button></div>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+  <form id="question"><label><input aria-label="向韩享提问" placeholder="问问项目、经历或摄影…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="查找答案"><svg class="up"><use href="#arrow"/></svg></button></form>
+</dialog>
+</body>
+</html>
