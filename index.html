@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101112">
-<meta name="description" content="我是韩享，住在上海。这里是我做的 AI 工具、带过的社团、和朋友一起做的生意，以及一些在山里拍到的星星。">
+<meta name="description" content="韩享，太原理工大学软件工程本科。软件开发、工作室经营、校园媒体运营与个人画廊。">
 <meta property="og:title" content="HAN XIANG · 韩享的个人档案">
-<meta property="og:description" content="从一份 PDF 到一场月全食，看看我把时间花在了哪里。">
-<meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/look-up-sm.webp">
+<meta property="og:description" content="韩享的技术项目、工作室经营与内容运营经历。">
+<meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/touch-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/">
 <title>韩享 HAN XIANG — Ask Han</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="main.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="viewer.js?v=5"></script>
+<script defer src="main.js?v=5"></script>
+<script defer src="rack.js?v=5"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -22,166 +24,101 @@
 <symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
-<a class="skip" href="#about">跳过封面</a>
+<a class="skip" href="#projects">跳到技术实践</a>
 <header class="top">
   <div class="progress" aria-hidden="true"></div>
-  <a class="logo" href="#home" aria-label="韩享，回到首页"><img style="filter:url(#ink)" src="images/sign.webp" width="84" height="60" alt="韩享"></a>
-  <nav aria-label="章节" id="chapters">
-    <a href="#about">关于我</a><a href="#projects">项目</a><a href="#stories">经历</a><a href="#photos">影像</a>
-  </nav>
-  <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
-  <button id="hamburger" aria-expanded="false" aria-controls="chapters" aria-label="开关导航"><span></span><span></span></button>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="韩享，回到首页"><img style="filter:url(#ink)" src="images/sign.webp" width="84" height="60" alt="韩享"></a>
+    <nav aria-label="章节">
+      <a href="#projects">项目</a><a href="#stories">经历</a><a href="gallery.html">影像</a>
+    </nav>
+    <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+  </div>
 </header>
-<main>
-  <section class="hero" id="home" data-sky="look-up" aria-label="韩享的个人档案">
-    <div class="scenery">
-     <picture class="current"><source media="(max-width: 700px)" srcset="images/look-up-sm.webp"><img class="sky" data-id="look-up" src="images/look-up.webp" fetchpriority="high" alt="仰望猎户，车和人停在星空下的山脊上"></picture>
-    </div>
+<main id="home">
+  <section id="about" class="hero" aria-labelledby="name">
+    <picture>
+      <source media="(max-width: 760px)" srcset="images/touch-sm.webp">
+      <img src="images/touch.webp" width="1920" height="1536" alt="《触摸星辰》山顶的人张开双臂，面向昴星团" fetchpriority="high">
+    </picture>
     <div class="intro">
       <div class="eyebrow geo"><span class="dot"></span>SHANGHAI, CN <i></i> <time id="time">UTC+8</time></div>
-      <h1>HAN XIANG</h1>
-      <p>我是韩享，做 AI 工具，也去山里拍星星。</p>
+      <h1 id="name">HAN XIANG</h1>
+      <p>我是韩享，软件工程师，也做内容运营和商业化。</p>
+      <p class="school">太原理工大学 <strong>211 工程 · 双一流</strong> 软件工程本科</p>
     </div>
     <div class="heroBar">
-      <a class="descend" href="#about"><span><svg class="down"><use href="#arrow"/></svg></span>向下探索</a>
-      <div class="carousel" aria-label="封面摄影">
-        <button class="see" data-photo="look-up" aria-label="放大《仰望猎户》"><span>仰望猎户</span> <svg><use href="#expand"/></svg></button>
-        <div class="meter"><b>01</b><i></i>04</div>
-        <button class="playback" aria-label="暂停轮播"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg></button>
-        <button class="circle" data-dir="-1" aria-label="上一张封面"><svg class="back"><use href="#arrow"/></svg></button>
-        <button class="circle" data-dir="1" aria-label="下一张封面"><svg><use href="#arrow"/></svg></button>
+      <a class="descend" href="#projects"><span class="circle"><svg class="down"><use href="#arrow"/></svg></span>查看项目</a>
+      <button class="caption" data-photo="touch" aria-label="放大《触摸星辰》">触摸星辰 <svg><use href="#expand"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap chapter" id="projects">
+    <div class="heading" id="tech"><h2>工程项目</h2></div>
+    <div class="mini" id="degree">
+      <div class="row"><h3>毕业生就业流向聚类与可视化</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
+      <p>用聚类分析找出就业特征相似的毕业生，在地图上比较各组去向。</p>
+    </div>
+    <div class="mini" id="router">
+      <div class="row"><h3>iOS 家庭网络组件</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
+    </div>
+    <div class="mini" id="kit">
+      <div class="row"><h3>PDF → Markdown</h3><code>Python · Codex Skill · Obsidian</code></div>
+      <p>自动分章，标出疑似遗漏的段落和公式。我用它把 50 多份资料整理进个人知识库，也可用于 RAG 的文档预处理。</p>
+      <div class="tools">
+        <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">下载 Skill <svg class="down"><use href="#arrow"/></svg></a>
+        <button class="lineLink" id="copy">复制试用指令</button>
+        <span>本地示例无需密钥</span>
+      </div>
+      <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
+    </div>
+  </section>
+  <section id="stories" aria-label="经历">
+    <div id="studio">
+      <div class="wrap studioHead">
+        <div>
+          <small>2022 — 2024　 /　 创始人</small>
+          <h2>Delta Studio</h2>
+        </div>
+        <p>和两位朋友创办校园摄影工作室，经营三年。<br>我负责宣传设计、客户洽谈和拍摄交付。</p>
+      </div>
+      <div class="rack" role="region" aria-label="Delta Studio 2023 年宣传海报" aria-roledescription="海报架">
+        <div class="sleeves">
+          <button class="sleeve" data-photo="studio-cover" data-title="工作室主视觉"><img loading="lazy" draggable="false" width="982" height="1390" src="images/studio-cover.webp" alt="Delta Studio 2023 年工作室主视觉"></button>
+          <button class="sleeve" data-photo="studio-class" data-title="班级毕业照"><img loading="lazy" draggable="false" width="829" height="1390" src="images/studio-class.webp" alt="班级毕业照宣传页"></button>
+          <button class="sleeve" data-photo="studio-group" data-title="小团体"><img loading="lazy" draggable="false" width="906" height="1390" src="images/studio-group.webp" alt="小团体宣传页"></button>
+          <button class="sleeve" data-photo="studio-portrait" data-title="个人写真"><img loading="lazy" draggable="false" width="1800" height="1012" src="images/studio-portrait.webp" alt="个人写真宣传页"></button>
+          <button class="sleeve" data-photo="studio-film" data-title="情侣写真"><img loading="lazy" draggable="false" width="1137" height="1850" src="images/studio-film.webp" alt="情侣写真宣传页"></button>
+        </div>
+        <div class="rackControls">
+          <button id="prevPrint" aria-label="上一张海报"><svg class="back"><use href="#arrow"/></svg></button>
+          <div role="status" aria-live="polite" aria-atomic="true"><span id="rackName">工作室主视觉</span><small id="rackCount">01 / 05</small></div>
+          <button id="nextPrint" aria-label="下一张海报"><svg><use href="#arrow"/></svg></button>
+        </div>
       </div>
     </div>
-  </section>
-  <section id="about" class="wrap about">
-    <div class="aboutPic"><img loading="lazy" src="images/field.webp" width="640" height="960" alt="我在山下的观景台架起相机"><small>HAN XIANG &nbsp; / &nbsp; ON LOCATION</small></div>
-    <div>
-      <div class="eyebrow label">01 &nbsp; / &nbsp; ABOUT ME</div>
-      <h2>你好，我是韩享<span>。</span></h2>
-      <p>我在太原理工大学读软件工程。读书那几年，一有空，我就带着相机往山里跑。</p>
-      <p>想拍清楚行星，我就去翻设备手册、逛论坛，和社团的朋友攒出一套拍摄系统。复习时嫌翻 PDF 太麻烦，我又借助 AI，把几十份教材和讲义整理进了自己的知识库。</p>
-      <p>我喜欢把自己刚琢磨明白的东西讲给别人听。这里收了几件我亲手做过的事，还有一些值得熬夜的风景。</p>
-      <button class="lineLink" data-ask><svg class="star"><use href="#spark"/></svg>问问我做过什么 <svg class="angle"><use href="#arrow"/></svg></button>
-    </div>
-  </section>
-  <section id="projects" class="wrap chapter">
-    <div class="eyebrow label">02 &nbsp; / &nbsp; PROJECTS</div>
-    <h2>做给自己用的工具</h2>
-    <div class="projects">
-      <button class="project" data-case="pdf">
-        <div class="art pageArt" aria-hidden="true">
-          <div class="miniPage"><small>PAGE &nbsp;03 / 03</small><strong>1.2 &nbsp;Beta</strong><em></em><em></em><em></em><span>1 + 1 = 2</span><em></em></div>
-          <div class="audit"><small>OBSIDIAN &nbsp; / &nbsp; 校读报告</small><div>章节匹配 <b>2 / 2</b></div><div>疑似缺失 <b>2 处</b></div></div>
-        </div>
-        <div class="projectName">PDF 解析与知识库整理 <svg class="angle"><use href="#arrow"/></svg></div>
-        <p>章节对上了，公式却少了。怎么找到漏掉的那一行？</p><small>PYTHON &nbsp; / &nbsp; MINERU &nbsp; / &nbsp; CODEX</small>
-      </button>
-      <button class="project" data-case="router">
-        <div class="art network" aria-hidden="true"><div><img src="images/router.webp" loading="lazy" alt=""></div></div>
-        <div class="projectName">手机上的家庭网络面板 <svg class="angle"><use href="#arrow"/></svg></div>
-        <p>把藏在路由器后台的几个常用操作，放到手机桌面上。</p><small>OPENWRT &nbsp; / &nbsp; SCRIPTABLE &nbsp; / &nbsp; iOS</small>
-      </button>
-    </div>
-    <button class="degree" data-case="degree"><span>本科毕业设计</span><strong>毕业生就业流向聚类分析与可视化</strong><svg class="angle"><use href="#arrow"/></svg></button>
-  </section>
-  <section class="chapter wrap" id="stories">
-    <div class="eyebrow label">03 &nbsp; / &nbsp; FIELD NOTES</div>
-    <h2>和一群人做的事</h2>
-    <div class="notes">
+    <div class="wrap entries">
+      <article id="product">
+        <h3>酷态科 <span>产品摄影</span></h3>
+        <p>为 CUKTECH 拍摄移动电源的金属外壳细节和桌面充电场景。</p>
+        <a href="gallery.html#brand">看 8 张作品 ↗</a>
+      </article>
       <article id="birds">
-        <button class="photo portrait" data-photo="campus-bird" aria-label="放大校园鸟类摄影"><img loading="lazy" src="images/campus-bird.webp" alt="暖黄色背景下，蓝灰色小鸟站在岩石上"><svg><use href="#expand"/></svg></button>
-        <div class="copy">
-          <small>校园媒体 &nbsp; / &nbsp; 学生通讯社副社长</small>
-          <h3>校园里的鸟，能让多少人停下来？</h3>
-          <p>在太原理工拍了一年鸟，我攒下数万张照片。赶上爱鸟周，我提议做一期可以听的校园图鉴，让同学们从一声熟悉的鸟鸣，认出每天路过的邻居。</p>
-          <p>我负责选题、统筹、主要影像素材和鸟类知识核对。十余位同学花了两三周，把图文、视频和鸟鸣编在一起。校官微专题阅读量超过 10 万，悦见工作室的作品入选人民网 2023 年高校优秀校园新闻作品。</p>
-          <div class="sources"><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读《进来！“鸟”解一下》↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
-        </div>
+        <h3 id="content">学生通讯社 <span>副社长</span></h3>
+        <p>发起校园鸟类专题，统筹约 10 人制作图文、视频和鸟鸣图鉴。<br>学校官微阅读量超 <b>10 万</b>，入选人民网高校优秀校园新闻作品。</p>
+        <div><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读专题 ↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
       </article>
-      <article id="club" class="textOnly">
-        <div class="numbers"><b>07</b><em>个周末</em><small>2022 — 2024 &nbsp; / &nbsp; 清泽天文社</small></div>
-        <div class="copy">
-          <small>天文科普 &nbsp; / &nbsp; 连任两届社长</small>
-          <h3>把拍星星这件事教给新手</h3>
-          <p>刚进社团时，我们主要用眼睛看星星。我申请了约 6,000 元预算，选配经纬仪、主镜和行星相机，搭起社里第一套行星摄影系统。</p>
-          <p>有了设备，我又从头编讲义，用七个周末，从行星摄影讲到深空摄影。最开心的是，后来有同学自己拍出了作品。</p>
-          <p>两届任期里，我和 3 至 7 人的管理团队招了约 200 名新成员，建立了器材借还制度。社团获评校级十佳社团。</p>
-        </div>
-      </article>
-      <article id="studio">
-        <button class="posters" data-photo="delta" aria-label="查看 Delta Studio 宣传设计和套餐表">
-          <img class="poster-back" src="images/delta.webp" loading="lazy" alt="Delta Studio 2023 年黑白宣传封面">
-          <span class="poster-front"><img src="images/caps.webp" loading="lazy" alt="毕业季宣传页局部，抛向空中的学士帽"><img src="images/class-list.webp" loading="lazy" alt="班级毕业照套餐价目表"></span>
-          <svg><use href="#expand"/></svg>
-        </button>
-        <div class="copy">
-          <small>2022 — 2024 &nbsp; / &nbsp; 摄影工作室创始人</small>
-          <h3>我们为什么叫 Delta Studio？</h3>
-          <p>太原理工有三个校区，和我一起办工作室的还有两位朋友。三个校区，三个合伙人，刚好是一个三角形。我们选了希腊字母 Δ 做标志。</p>
-          <p>同学们订毕业照，最难判断的是样片和拿到手的照片能不能一样好。我们只和有摄影平台签约经历的摄影师合作。我负责设计宣传页、定价、接单，也拿相机拍。</p>
-          <p>2023 年，我把班级照分成每人 35、49、65 元三档。服装、航拍、跟拍时长和精修张数都列在同一页，班委拿去就能和全班商量。</p>
-          <button class="lineLink" data-photo="class-list">翻看当年的套餐表 <svg class="angle"><use href="#arrow"/></svg></button>
-        </div>
-      </article>
-      <article id="brand">
-        <div class="contactSheet" role="group" aria-label="酷态科产品摄影选片">
-          <button data-photo="cuktech-metal"><img loading="lazy" src="images/cuktech-metal.jpg" alt="暗色背景中的银色移动电源"></button>
-          <button data-photo="cuktech-flatlay"><img loading="lazy" src="images/cuktech-flatlay.jpg" alt="移动电源与数码设备的俯拍"></button>
-          <button data-photo="cuktech-desk"><img loading="lazy" src="images/cuktech-desk.jpg" alt="移动电源在笔记本电脑旁供电"></button>
-          <button data-photo="cuktech-charging"><img loading="lazy" src="images/cuktech-charging.jpg" alt="同时连接手机和电脑的移动电源"></button>
-        </div>
-        <div class="copy">
-          <small>商业摄影 &nbsp; / &nbsp; CUKTECH 酷态科</small>
-          <h3>从黑底静物到一张书桌</h3>
-          <p>在黑色背景上，一道亮边就能勾出移动电源金属外壳的弧度。旁边放上手表和耳机，大小也有了参照。</p>
-          <p>换到木桌上，我想让人一眼看懂它怎么用。电脑接在一头，手机屏幕亮起绿色的充电环，两根线把画面里的三件东西连在了一起。</p>
-          <button class="lineLink" data-photo="cuktech-metal">查看整组作品 · 8 张 <svg class="angle"><use href="#arrow"/></svg></button>
-        </div>
+      <article id="club">
+        <h3 id="team">清泽天文社 <span>社长</span></h3>
+        <p>组建天文摄影部门，编写讲义，授课 <b>20 多小时</b>。两届任期招新约 200 人，社团获评校级十佳社团。</p>
+        <a href="gallery.html#nature">看星空作品 ↗</a>
       </article>
     </div>
-  </section>
-  <section class="wrap chapter" id="photos">
-    <div class="eyebrow label">04 &nbsp; / &nbsp; PHOTOGRAPHY</div>
-    <h2>值得熬夜的风景</h2>
-    <div class="feature" id="eclipse">
-      <button class="photo" data-photo="moon"><img loading="lazy" src="images/moon.webp" alt="大同古城墙乾楼上空的月全食轨迹"><svg><use href="#expand"/></svg></button>
-      <div class="copy">
-        <small>2025.09.07 — 08 &nbsp; / &nbsp; 山西 · 大同</small>
-        <h3>谁的金箍棒遗落人间？</h3>
-        <p>从夜晚到凌晨，我在大同古城墙乾楼前拍下月全食。把不同时间的月亮叠在一张画面里，一根两端发亮的「金箍棒」就这样斜挂在城楼上。</p>
-        <p>同一个晚上，母校的同学们在直播这场月食。我毕业离校了，开播前帮忙联系校党委宣传部、山西省科技馆和山西天文学会，直播交给了学弟学妹。</p>
-        <p>几个月后，新华社在元宵月食的报道中用了这张照片。</p>
-        <a class="lineLink" href="https://www.xinhuanet.com/tech/20260302/52a43e2e562f4b47b23cedcd98c83e03/c.html" target="_blank" rel="noopener">查看新华网署名原文 <svg class="angle"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-    <p class="byline">我也在小红书和抖音分享拍星的过程，加入了星联 CSVA 星海讲师团。</p>
-    <div class="prints">
-      <button data-photo="dish" class="photo"><img loading="lazy" src="images/dish.webp" alt="乌鲁木齐南山天文台"><span>南山天文台</span></button>
-      <button data-photo="comet" class="photo"><img loading="lazy" src="images/comet.webp" alt="库伦淖尔上空的彗星"><span>紫金山–阿特拉斯彗星</span></button>
-      <button data-photo="forest" class="photo"><img loading="lazy" src="images/forest.webp" alt="新疆禾木的星空之门"><span>星空之门</span></button>
-      <button data-photo="nebula" class="photo"><img loading="lazy" src="images/nebula.webp" alt="猎户座大星云"><span>猎户座大星云</span></button>
-    </div>
-    <article id="planets" class="recognition">
-      <button class="photo" data-photo="planets-2025" aria-label="放大 2025 年星球研究所合作摄影师证书">
-        <img src="images/planets-2025.webp" alt="2025 年星球研究所合作摄影师证书，韩享" width="1080" height="1528" loading="lazy">
-      </button>
-      <div class="copy">
-        <small>2025 &nbsp; / &nbsp; 摄影合作</small>
-        <h3>星球研究所合作摄影师</h3>
-        <p>2025 年，星球研究所主动联系我，购买了我的一份摄影素材。</p>
-        <button class="lineLink" data-photo="planets-2025">查看合作证书 <svg class="angle"><use href="#arrow"/></svg></button>
-      </div>
-    </article>
   </section>
 </main>
 <footer class="wrap" id="contact">
-  <div class="eyebrow label">05 &nbsp; / &nbsp; GET IN TOUCH</div>
-  <div class="ending"><h2>有想聊的，来找我。</h2><button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button></div>
-  <p>我在小红书叫「还想去拍星」，欢迎私信。</p>
-  <div class="sources"><a href="https://www.xiaohongshu.com/user/profile/612496dd0000000001002c92" target="_blank" rel="noopener">小红书 ↗</a><a href="https://github.com/HANMOSHENG-coder" target="_blank" rel="noopener">GitHub ↗</a></div>
+  <div class="ending"><h2>联系我</h2><div class="sources"><a href="https://www.xiaohongshu.com/user/profile/612496dd0000000001002c92" target="_blank" rel="noopener">小红书私信 ↗</a><a href="https://github.com/HANMOSHENG-coder" target="_blank" rel="noopener">GitHub ↗</a></div></div>
   <div class="credit"><span>© 韩享 HAN XIANG</span><a href="#home">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div>
 </footer>
-<dialog id="reader" aria-labelledby="articleTitle"><div class="modalTop"><small>HAN XIANG &nbsp; / &nbsp; PROJECTS</small><button class="circle" data-close aria-label="关闭项目"><svg><use href="#exit"/></svg></button></div><div id="article"></div></dialog>
 <dialog id="viewer" aria-label="影像展厅">
   <button class="circle exit" data-close aria-label="退出展厅"><svg><use href="#exit"/></svg></button>
   <div class="canvas"><img alt="" id="fullImage"></div>
@@ -191,7 +128,7 @@
   <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="关闭问答"><svg><use href="#exit"/></svg></button></div>
   <div class="chat">
     <h2>想了解我哪一面？</h2><p>输入问题，查找我的公开经历。回答来自预先整理的档案，只在浏览器里匹配关键词。</p>
-    <div class="topics"><button>做过哪些 AI 项目？</button><button>带过团队吗？</button><button>月食是怎么拍的？</button><button>有商业合作经验吗？</button></div>
+    <div class="topics"><button>做过哪些软件项目？</button><button>带过团队吗？</button><button>工作室做过什么？</button><button>有可试用的工具吗？</button></div>
     <div id="answer" aria-live="polite"></div>
   </div>
   <form id="question"><label><input aria-label="向韩享提问" placeholder="问问项目、经历或摄影…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="查找答案"><svg class="up"><use href="#arrow"/></svg></button></form>
