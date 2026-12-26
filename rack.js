@@ -1,14 +1,16 @@
 'use strict';
 (() => {
+  const english = document.documentElement.lang==='en';
   const rack = document.querySelector('.rack');
   const stage = rack.querySelector('.sleeves');
   const prints = [...stage.children];
   const count = prints.length;
+  const indicator = rack.querySelector('.rackPosition');
+  const marks = prints.map(()=>indicator.appendChild(document.createElement('i')));
   const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
   const wrap = value => ((value % count) + count) % count;
   const distance = value => wrap(value + count/2) - count/2;
   const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
-  const number = value => String(value).padStart(2,'0');
   let position = 0, target = 0, speed = 0, selected = -1;
   let spacing = 1, size = 1, frame = 0, lastFrame = 0;
   let press = null, ignoreClick = false;
@@ -22,17 +24,17 @@
       const angle = Math.sign(d)*(lean*43 + Math.max(depth-1,0)*12);
       const scale = 1 - .16*lean - .15*Math.max(depth-1,0);
       const fade = clamp((count/2-depth)*3.2,0,1);
+      print.style.setProperty('--fold',(-shift*.63)+'px');
       print.style.transform = 'translate3d('+shift+'px,0,0) perspective('+(size*3.4)+'px) rotateY('+angle+'deg) scale('+scale+')';
       print.style.opacity = (1 - .23 * depth) * fade;
       print.style.zIndex = Math.round((count-depth)*100);
     });
     if(active === selected) return;
     selected = active;
-    rack.querySelector('#rackName').textContent = prints[active].dataset.title;
-    rack.querySelector('#rackCount').textContent = number(active+1)+' / '+number(count);
     prints.forEach((print,i) => {
+      marks[i].classList.toggle('current',i===active);
       print.tabIndex = i===active ? 0 : -1;
-      print.setAttribute('aria-label',(i===active?'放大':'切换到')+'《'+print.dataset.title+'》');
+      print.setAttribute('aria-label',english ? (i===active?'Enlarge poster ':'Show poster ')+(i+1) : (i===active?'放大':'切换到')+'第 '+(i+1)+' 张海报');
       print.setAttribute('aria-current',String(i===active));
     });
   }
@@ -77,8 +79,6 @@
     if (press) return;
     go(target+direction,instant);
   }
-  rack.querySelector('#prevPrint').onclick=e=>step(-1,e.detail===0);
-  rack.querySelector('#nextPrint').onclick=e=>step(1,e.detail===0);
   rack.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
     e.preventDefault();

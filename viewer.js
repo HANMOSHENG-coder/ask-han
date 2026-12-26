@@ -4,39 +4,27 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const pad = n => String(n).padStart(2, '0');
 
-// The gallery's DOM order is also its swipe order. The homepage cover is a single image.
-const collections = all('.album').map(album => ({
-  name:album.dataset.collection,
-  items:[...album.querySelectorAll('button[data-photo]')].map(btn=>[
-    btn.dataset.photo, btn.closest('figure').querySelector('figcaption').firstChild.textContent.trim(), btn.querySelector('img').alt
-  ])
-}));
+// Keep the viewer in page order. The photo series has no visible captions.
+const collections = [];
+const photos = all('.album [data-photo]');
 const sleeves = all('.sleeve');
+if (photos.length) {
+  collections.push({items:photos.map(btn=>[btn.dataset.photo, btn.querySelector('img').alt])});
+  collections.push({items:[['planets-2025',$('#planets img').alt]]});
+}
 if (sleeves.length) {
-  collections.push(
-    {name:'HAN XIANG',items:[['touch','触摸星辰','张开双臂的人和蓝色的昴星团']]},
-    {name:'DELTA STUDIO　/　2023',items:sleeves.map(item => [
-      item.dataset.photo, item.dataset.title, item.querySelector('img').alt
-    ])}
-  );
-} else {
-  collections.push({name:'2025 · 韩享',items:[
-    ['planets-2025','星球研究所合作摄影师','韩享的星球研究所合作摄影师证书，认证期至 2025 年 12 月 31 日']
-  ]});
+  collections.push({items:sleeves.map(btn=>[btn.dataset.photo,btn.querySelector('img').alt])});
 }
 const viewer = $('#viewer');
 let currentPhoto=0, collection=collections[0];
 function showImage(index){
-  const {name,items}=collection;
+  const {items}=collection;
   currentPhoto=(index+items.length)%items.length;
-  const [id,title,alt]=items[currentPhoto];
-  const product=id.startsWith('cuktech-');
-  viewer.classList.toggle('product-gallery',product);
+  const [id,alt]=items[currentPhoto];
   viewer.classList.toggle('single',items.length===1);
   $('#fullImage').alt=alt;
-  $('#fullImage').src='images/'+id+(product?'.jpg':'.webp');
-  $('#photoIndex').textContent=items.length===1?name:name+'   /   '+pad(currentPhoto+1)+' — '+pad(items.length);
-  $('#photoTitle').textContent=title;
+  $('#fullImage').src='images/'+id+'.webp';
+  $('#photoIndex').textContent=items.length>1?pad(currentPhoto+1)+' / '+pad(items.length):'';
   if(!viewer.open) viewer.showModal();
   else if (sleeves.some(item=>item.dataset.photo===id)) viewer.dispatchEvent(new CustomEvent('posterchange',{detail:id}));
 }

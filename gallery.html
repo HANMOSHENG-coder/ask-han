@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101112">
-<meta name="description" content="韩享的天文、自然与产品摄影作品。">
-<meta property="og:title" content="个人画廊 · 韩享 HAN XIANG">
-<meta property="og:description" content="韩享的天文、自然与产品摄影作品。">
+<meta name="description" content="韩享的天文与自然摄影选集。">
+<meta property="og:title" content="Gallery · 韩享 HAN XIANG">
+<meta property="og:description" content="韩享的天文与自然摄影选集。">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/touch-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/gallery.html">
-<title>个人画廊 · 韩享 HAN XIANG</title>
+<title>Gallery · 韩享 HAN XIANG</title>
+<link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/gallery.html">
+<link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/gallery-en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="viewer.js?v=5"></script>
-<script defer src="gallery.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="viewer.js?v=6"></script>
+<script defer src="gallery.js?v=6"></script>
 </head>
 <body class="gallery" id="photos">
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
 <filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.3 -.59 -.11 1 0"/></filter>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-<symbol id="spark" viewBox="0 0 24 24"><path d="M11 2Q11 13 22 13Q11 13 11 24Q11 13 0 13Q11 13 11 2M20 0Q20 4 24 4Q20 4 20 8Q20 4 16 4Q20 4 20 0" stroke="none" fill="currentColor"/></symbol>
 <symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
 <a class="skip" href="#nature">跳到摄影作品</a>
 <header class="top">
@@ -31,142 +31,81 @@
     <nav aria-label="章节">
       <a href="index.html#projects">项目</a><a href="index.html#stories">经历</a><a href="#photos" aria-current="page">影像</a>
     </nav>
-    <a class="return" href="index.html"><svg class="back"><use href="#arrow"/></svg>主页</a>
+    <div class="actions">
+      <a class="language" lang="en" hreflang="en" href="gallery-en.html" aria-label="English">EN</a>
+      <a class="return" href="index.html"><svg class="back"><use href="#arrow"/></svg>主页</a>
+    </div>
   </div>
 </header>
 <main class="galleryBody">
   <div class="galleryHead">
-    <div><small>HAN XIANG　/　PHOTOGRAPHY</small><h1>个人画廊</h1></div>
-    <ul class="titles" aria-label="摄影身份与合作">
-      <li><a href="#eclipse">新华社供稿人 <svg class="down"><use href="#arrow"/></svg></a></li>
+    <div lang="en"><small>HAN XIANG</small><h1>Gallery</h1></div>
+    <ul class="titles" aria-label="摄影合作与获奖">
+      <li><a href="https://www.xinhuanet.com/tech/20260302/52a43e2e562f4b47b23cedcd98c83e03/c.html" target="_blank" rel="noopener">新华社供稿人 <svg class="angle"><use href="#arrow"/></svg></a></li>
       <li>星联 CSVA｜夜空中国摄影师</li>
       <li><a href="#planets">星球研究所合作摄影师 <span>2025</span> <svg class="down"><use href="#arrow"/></svg></a></li>
       <li>视觉中国｜图虫签约摄影师</li>
+      <li class="award">中国星空地理大赛 <span>优秀奖</span></li>
     </ul>
   </div>
-  <div class="galleryTools">
-    <div class="jump"><a href="#nature">星空与自然</a><a href="#brand">产品摄影</a></div>
-    <div class="modes" role="group" aria-label="浏览方式">
-      <button data-mode="rows" title="拼排" aria-label="拼排" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 4h11v7H3zM17 4h4v7h-4zM3 14h5v6H3zM11 14h10v6H11z"/></svg><span>拼排</span></button>
-      <button data-mode="large" title="单列大图" aria-label="单列大图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 2h18M3 22h18"/></svg><span>大图</span></button>
-    </div>
-  </div>
   <section id="nature" aria-label="星空与自然">
-    <div class="album" data-collection="星空与自然">
+    <div class="album">
       <div class="strip">
-        <figure class="plate" style="--ratio:1.25000000">
-          <button data-photo="look-up" aria-label="放大《仰望猎户》"><img fetchpriority="high" decoding="async" width="2560" height="2048" src="images/look-up.webp" alt="猎户座下的山脊、车和人"></button>
-          <figcaption>仰望猎户</figcaption>
+        <figure id="photo-1" class="plate" style="--ratio:1.25000000">
+          <button data-photo="look-up" aria-label="放大第 1 张照片"><img fetchpriority="high" decoding="async" width="2560" height="2048" src="images/look-up.webp" alt="猎户座下的山脊、车和人"></button>
         </figure>
-        <figure class="plate" style="--ratio:1.55591572">
-          <button data-photo="ridge" aria-label="放大《荷叶坪的银河》"><img loading="lazy" decoding="async" width="1920" height="1234" src="images/ridge.webp" alt="银河升起在草山之上"></button>
-          <figcaption>荷叶坪的银河</figcaption>
+        <figure id="photo-2" class="plate" style="--ratio:1.55591572">
+          <button data-photo="ridge" aria-label="放大第 2 张照片"><img loading="lazy" decoding="async" width="1920" height="1234" src="images/ridge.webp" alt="银河升起在草山之上"></button>
         </figure>
       </div>
       <div class="strip">
-        <figure class="plate" style="--ratio:1.49765991">
-          <button data-photo="trails" aria-label="放大《帐篷外的星轨》"><img loading="lazy" decoding="async" width="1920" height="1282" src="images/trails.webp" alt="湖边的帐篷与一道道星轨"></button>
-          <figcaption>帐篷外的星轨</figcaption>
+        <figure id="photo-3" class="plate pair" style="--ratio:0.66666667">
+          <button data-photo="mist" aria-label="放大第 3 张照片"><img loading="lazy" decoding="async" width="960" height="1440" src="images/mist.webp" alt="在荷叶坪拍摄的云海与银河"></button>
         </figure>
-        <figure class="plate pair" style="--ratio:0.66666667">
-          <button data-photo="mist" aria-label="放大《银河落九天》"><img loading="lazy" decoding="async" width="960" height="1440" src="images/mist.webp" alt="在荷叶坪拍摄的云海与银河"></button>
-          <figcaption>银河落九天</figcaption>
+        <figure id="photo-4" class="plate pair" style="--ratio:0.66666667">
+          <button data-photo="comet" aria-label="放大第 4 张照片"><img loading="lazy" decoding="async" width="1040" height="1560" src="images/comet.webp" alt="库伦淖尔上空的长尾彗星"></button>
         </figure>
-        <figure class="plate pair" style="--ratio:0.66666667">
-          <button data-photo="comet" aria-label="放大《紫金山–阿特拉斯彗星》"><img loading="lazy" decoding="async" width="1040" height="1560" src="images/comet.webp" alt="库伦淖尔上空的长尾彗星"></button>
-          <figcaption>紫金山–阿特拉斯彗星</figcaption>
+        <figure id="photo-5" class="plate" style="--ratio:1.52631579">
+          <button data-photo="forest" aria-label="放大第 5 张照片"><img loading="lazy" decoding="async" width="1450" height="950" src="images/forest.webp" alt="禾木援疆桥上空，树梢围出一圈星空"></button>
         </figure>
       </div>
       <div class="strip">
-        <figure class="plate pair" style="--ratio:0.66666667">
-          <button data-photo="dish" aria-label="放大《南山天文台》"><img loading="lazy" decoding="async" width="1040" height="1560" src="images/dish.webp" alt="乌鲁木齐南山天文台与星图"></button>
-          <figcaption>南山天文台</figcaption>
+        <figure id="photo-6" class="plate pair" style="--ratio:0.66666667">
+          <button data-photo="dish" aria-label="放大第 6 张照片"><img loading="lazy" decoding="async" width="1040" height="1560" src="images/dish.webp" alt="乌鲁木齐南山天文台与星图"></button>
         </figure>
         <figure class="plate pair" id="eclipse" style="--ratio:0.66705882">
-          <button data-photo="moon" aria-label="放大《乾楼月全食序列》"><img loading="lazy" decoding="async" width="1134" height="1700" src="images/moon.webp" alt="山西大同古城墙上空的月全食轨迹"></button>
-          <figcaption>乾楼月全食序列 <a href="https://www.xinhuanet.com/tech/20260302/52a43e2e562f4b47b23cedcd98c83e03/c.html" target="_blank" rel="noopener">新华社 ↗</a></figcaption>
+          <button data-photo="moon" aria-label="放大第 7 张照片"><img loading="lazy" decoding="async" width="1134" height="1700" src="images/moon.webp" alt="山西大同古城墙上空的月全食轨迹"></button>
         </figure>
-        <figure class="plate" style="--ratio:1.52631579">
-          <button data-photo="forest" aria-label="放大《星空之门》"><img loading="lazy" decoding="async" width="1450" height="950" src="images/forest.webp" alt="禾木援疆桥上空，树梢围出一圈星空"></button>
-          <figcaption>星空之门</figcaption>
+        <figure id="photo-8" class="plate" style="--ratio:1.25000000">
+          <button data-photo="touch" aria-label="放大第 8 张照片"><img loading="lazy" decoding="async" width="1920" height="1536" src="images/touch.webp" alt="张开双臂的人和蓝色的昴星团"></button>
         </figure>
       </div>
       <div class="strip">
-        <figure class="plate" style="--ratio:1.25000000">
-          <button data-photo="touch" aria-label="放大《触摸星辰》"><img loading="lazy" decoding="async" width="1920" height="1536" src="images/touch.webp" alt="张开双臂的人和蓝色的昴星团"></button>
-          <figcaption>触摸星辰</figcaption>
+        <figure id="photo-9" class="plate" style="--ratio:1.33271202">
+          <button data-photo="nebula" aria-label="放大第 9 张照片"><img loading="lazy" decoding="async" width="1430" height="1073" src="images/nebula.webp" alt="猎户座大星云的结构与色彩"></button>
         </figure>
-        <figure class="plate" style="--ratio:1.33271202">
-          <button data-photo="nebula" aria-label="放大《猎户座大星云》"><img loading="lazy" decoding="async" width="1430" height="1073" src="images/nebula.webp" alt="猎户座大星云的结构与色彩"></button>
-          <figcaption>猎户座大星云</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:0.75000000">
-          <button data-photo="campus-bird" aria-label="放大《校园里的鸟》"><img loading="lazy" decoding="async" width="1275" height="1700" src="images/campus-bird.webp" alt="蓝灰色的小鸟站在岩石上"></button>
-          <figcaption>校园里的鸟</figcaption>
+        <figure id="photo-10" class="plate" style="--ratio:0.75000000">
+          <button data-photo="campus-bird" aria-label="放大第 10 张照片"><img loading="lazy" decoding="async" width="1275" height="1700" src="images/campus-bird.webp" alt="蓝灰色的小鸟站在岩石上"></button>
         </figure>
       </div>
     </div>
   </section>
-  <section id="brand" aria-labelledby="brandTitle">
-    <div class="groupHeader"><small>CUKTECH　/　酷态科</small><h2 id="brandTitle">产品摄影</h2></div>
-    <div class="album" data-collection="酷态科">
-      <div class="strip">
-        <figure class="plate" style="--ratio:0.66718266">
-          <button data-photo="cuktech-metal" aria-label="放大《黑底静物》"><img loading="lazy" decoding="async" width="431" height="646" src="images/cuktech-metal.jpg" alt="移动电源的金属轮廓"></button>
-          <figcaption>黑底静物</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:1.50000000">
-          <button data-photo="cuktech-flatlay" aria-label="放大《随身设备》"><img loading="lazy" decoding="async" width="483" height="322" src="images/cuktech-flatlay.jpg" alt="俯拍手表、耳机、移动电源和电脑"></button>
-          <figcaption>随身设备</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:1.50000000">
-          <button data-photo="cuktech-desk" aria-label="放大《桌面供电》"><img loading="lazy" decoding="async" width="483" height="322" src="images/cuktech-desk.jpg" alt="移动电源与笔记本电脑"></button>
-          <figcaption>桌面供电</figcaption>
-        </figure>
-      </div>
-      <div class="strip">
-        <figure class="plate" style="--ratio:2.34466019">
-          <button data-photo="cuktech-charging" aria-label="放大《同时充电》"><img loading="lazy" decoding="async" width="483" height="206" src="images/cuktech-charging.jpg" alt="电脑、移动电源和手机组成了一条斜线"></button>
-          <figcaption>同时充电</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:0.66597510">
-          <button data-photo="cuktech-port" aria-label="放大《接口细节》"><img loading="lazy" decoding="async" width="321" height="482" src="images/cuktech-port.jpg" alt="移动电源接口与蓝色指示灯"></button>
-          <figcaption>接口细节</figcaption>
-        </figure>
-      </div>
-      <div class="strip">
-        <figure class="plate" style="--ratio:1.50000000">
-          <button data-photo="cuktech-books" aria-label="放大《书桌一角》"><img loading="lazy" decoding="async" width="483" height="322" src="images/cuktech-books.jpg" alt="书堆与电脑之间的移动电源"></button>
-          <figcaption>书桌一角</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:1.77573529">
-          <button data-photo="cuktech-cafe" aria-label="放大《咖啡馆》"><img loading="lazy" decoding="async" width="483" height="272" src="images/cuktech-cafe.jpg" alt="暖色灯光下的移动电源与甜点"></button>
-          <figcaption>咖啡馆</figcaption>
-        </figure>
-        <figure class="plate" style="--ratio:0.66666667">
-          <button data-photo="cuktech-coffee" aria-label="放大《午后》"><img loading="lazy" decoding="async" width="228" height="342" src="images/cuktech-coffee.jpg" alt="移动电源与点心的俯拍"></button>
-          <figcaption>午后</figcaption>
-        </figure>
-      </div>
+  <article id="planets" class="recognition">
+    <button class="photo" data-photo="planets-2025" aria-label="放大 2025 年星球研究所合作摄影师证书">
+      <img src="images/planets-2025.webp" alt="2025 年星球研究所合作摄影师证书，韩享" width="1080" height="1528" loading="lazy">
+    </button>
+    <div class="copy">
+      <small>2025 &nbsp; / &nbsp; 摄影合作</small>
+      <h3>星球研究所合作摄影师</h3>
+      <p>2025 年，星球研究所主动联系我购买摄影素材。</p>
     </div>
-  </section>
-    <article id="planets" class="recognition">
-      <button class="photo" data-photo="planets-2025" aria-label="放大 2025 年星球研究所合作摄影师证书">
-        <img src="images/planets-2025.webp" alt="2025 年星球研究所合作摄影师证书，韩享" width="1080" height="1528" loading="lazy">
-      </button>
-      <div class="copy">
-        <small>2025 &nbsp; / &nbsp; 摄影合作</small>
-        <h3>星球研究所合作摄影师</h3>
-        <p>2025 年，星球研究所主动联系我，购买了我的一份摄影素材。</p>
-        <button class="lineLink" data-photo="planets-2025">查看合作证书 <svg class="angle"><use href="#arrow"/></svg></button>
-      </div>
-    </article>
+  </article>
 </main>
 <footer class="galleryBody"><div class="credit"><a href="index.html">← 返回个人主页</a><a href="#photos">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div></footer>
 <dialog id="viewer" aria-label="影像展厅">
   <button class="circle exit" data-close aria-label="退出展厅"><svg><use href="#exit"/></svg></button>
   <div class="canvas"><img alt="" id="fullImage"></div>
-  <div class="controls"><div><small id="photoIndex"></small><h3 id="photoTitle"></h3></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
+  <div class="controls"><div><small id="photoIndex" aria-live="polite"></small></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 </body>
 </html>

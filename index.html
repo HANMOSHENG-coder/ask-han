@@ -1,20 +1,22 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="profile">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101112">
-<meta name="description" content="韩享，太原理工大学软件工程本科。软件开发、工作室经营、校园媒体运营与个人画廊。">
+<meta name="description" content="韩享，太原理工大学软件工程本科。软件开发、工作室经营、校园媒体运营与天文摄影。">
 <meta property="og:title" content="HAN XIANG · 韩享的个人档案">
 <meta property="og:description" content="韩享的技术项目、工作室经营与内容运营经历。">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/touch-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/">
 <title>韩享 HAN XIANG — Ask Han</title>
+<link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
+<link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="viewer.js?v=5"></script>
-<script defer src="main.js?v=5"></script>
-<script defer src="rack.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="viewer.js?v=6"></script>
+<script defer src="main.js?v=6"></script>
+<script defer src="rack.js?v=6"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -22,7 +24,6 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="spark" viewBox="0 0 24 24"><path d="M11 2Q11 13 22 13Q11 13 11 24Q11 13 0 13Q11 13 11 2M20 0Q20 4 24 4Q20 4 20 8Q20 4 16 4Q20 4 20 0" stroke="none" fill="currentColor"/></symbol>
 <symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
 </svg>
 <a class="skip" href="#projects">跳到技术实践</a>
 <header class="top">
@@ -32,11 +33,14 @@
     <nav aria-label="章节">
       <a href="#projects">项目</a><a href="#stories">经历</a><a href="gallery.html">影像</a>
     </nav>
-    <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+    <div class="actions">
+      <a class="language" lang="en" hreflang="en" href="en.html" aria-label="English">EN</a>
+      <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+    </div>
   </div>
 </header>
 <main id="home">
-  <section id="about" class="hero" aria-labelledby="name">
+  <section id="about" class="hero scene" aria-labelledby="name">
     <picture>
       <source media="(max-width: 760px)" srcset="images/touch-sm.webp">
       <img src="images/touch.webp" width="1920" height="1536" alt="《触摸星辰》山顶的人张开双臂，面向昴星团" fetchpriority="high">
@@ -47,82 +51,90 @@
       <p>我是韩享，软件工程师，也做内容运营和商业化。</p>
       <p class="school">太原理工大学 <strong>211 工程 · 双一流</strong> 软件工程本科</p>
     </div>
-    <div class="heroBar">
-      <a class="descend" href="#projects"><span class="circle"><svg class="down"><use href="#arrow"/></svg></span>查看项目</a>
-      <button class="caption" data-photo="touch" aria-label="放大《触摸星辰》">触摸星辰 <svg><use href="#expand"/></svg></button>
-    </div>
+    <span class="scrollCue" aria-hidden="true"></span>
   </section>
-  <section class="wrap chapter" id="projects">
-    <div class="heading" id="tech"><h2>工程项目</h2></div>
-    <div class="mini" id="degree">
-      <div class="row"><h3>毕业生就业流向聚类与可视化</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
-      <p>用聚类分析找出就业特征相似的毕业生，在地图上比较各组去向。</p>
-    </div>
-    <div class="mini" id="router">
-      <div class="row"><h3>iOS 家庭网络组件</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
-    </div>
-    <div class="mini" id="kit">
-      <div class="row"><h3>PDF → Markdown</h3><code>Python · Codex Skill · Obsidian</code></div>
-      <p>自动分章，标出疑似遗漏的段落和公式。我用它把 50 多份资料整理进个人知识库，也可用于 RAG 的文档预处理。</p>
-      <div class="tools">
-        <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">下载 Skill <svg class="down"><use href="#arrow"/></svg></a>
-        <button class="lineLink" id="copy">复制试用指令</button>
-        <span>本地示例无需密钥</span>
+  <section class="scene" id="projects" aria-labelledby="projectTitle">
+    <div class="wrap sceneBody">
+      <div class="heading" id="tech"><h2 id="projectTitle">工程项目</h2></div>
+      <div class="mini" id="degree">
+        <div class="row"><h3>高校毕业生就业流向分析系统</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
+        <p>对岗位类别、薪资等混合特征做 FAMD 降维，用 <span class="together">K-Means</span> 和层次聚类分析就业流向。通过轮廓系数评估聚类质量，用地图对比各群体的就业城市分布。</p>
       </div>
-      <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
+      <div class="mini" id="router">
+        <div class="row"><h3>iOS 家庭网络组件</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
+      </div>
+      <div class="mini" id="kit">
+        <div class="row"><h3>PDF → Markdown 自动化</h3><code>Python · Codex Skill · Obsidian</code></div>
+        <p>自动拆分长 PDF、批量调用解析接口，按章节生成带插图的 Markdown 和校读清单。已处理 <b>50 余份</b>资料，可用于 RAG 文档预处理。</p>
+        <div class="tools">
+          <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">下载 Skill <svg class="down"><use href="#arrow"/></svg></a>
+          <button class="lineLink" id="copy">复制试用指令</button>
+          <span>本地示例无需密钥</span>
+        </div>
+        <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
+      </div>
     </div>
   </section>
   <section id="stories" aria-label="经历">
-    <div id="studio">
-      <div class="wrap studioHead">
-        <div>
-          <small>2022 — 2024　 /　 创始人</small>
-          <h2>Delta Studio</h2>
+    <div id="studio" class="scene">
+      <div class="sceneBody studioLayout">
+        <div class="wrap studioHead">
+          <div>
+            <small>2022 — 2024　 /　 联合创始人</small>
+            <h2>Delta Studio</h2>
+          </div>
+          <p>和两位朋友经营校园摄影工作室，承接约 50 单毕业照。<br>我负责宣传设计、客户洽谈和拍摄交付。</p>
         </div>
-        <p>和两位朋友创办校园摄影工作室，经营三年。<br>我负责宣传设计、客户洽谈和拍摄交付。</p>
-      </div>
-      <div class="rack" role="region" aria-label="Delta Studio 2023 年宣传海报" aria-roledescription="海报架">
-        <div class="sleeves">
-          <button class="sleeve" data-photo="studio-cover" data-title="工作室主视觉"><img loading="lazy" draggable="false" width="982" height="1390" src="images/studio-cover.webp" alt="Delta Studio 2023 年工作室主视觉"></button>
-          <button class="sleeve" data-photo="studio-class" data-title="班级毕业照"><img loading="lazy" draggable="false" width="829" height="1390" src="images/studio-class.webp" alt="班级毕业照宣传页"></button>
-          <button class="sleeve" data-photo="studio-group" data-title="小团体"><img loading="lazy" draggable="false" width="906" height="1390" src="images/studio-group.webp" alt="小团体宣传页"></button>
-          <button class="sleeve" data-photo="studio-portrait" data-title="个人写真"><img loading="lazy" draggable="false" width="1800" height="1012" src="images/studio-portrait.webp" alt="个人写真宣传页"></button>
-          <button class="sleeve" data-photo="studio-film" data-title="情侣写真"><img loading="lazy" draggable="false" width="1137" height="1850" src="images/studio-film.webp" alt="情侣写真宣传页"></button>
-        </div>
-        <div class="rackControls">
-          <button id="prevPrint" aria-label="上一张海报"><svg class="back"><use href="#arrow"/></svg></button>
-          <div role="status" aria-live="polite" aria-atomic="true"><span id="rackName">工作室主视觉</span><small id="rackCount">01 / 05</small></div>
-          <button id="nextPrint" aria-label="下一张海报"><svg><use href="#arrow"/></svg></button>
+        <div class="rack" role="region" aria-label="Delta Studio 2023 年宣传海报" aria-roledescription="海报架">
+          <div class="sleeves">
+            <button class="sleeve" data-photo="studio-cover"><img loading="lazy" draggable="false" width="982" height="1390" src="images/studio-cover.webp" alt="Delta Studio 2023 年工作室主视觉"></button>
+            <button class="sleeve" data-photo="studio-class"><img loading="lazy" draggable="false" width="829" height="1390" src="images/studio-class.webp" alt="班级毕业照宣传页"></button>
+            <button class="sleeve" data-photo="studio-group"><img loading="lazy" draggable="false" width="906" height="1390" src="images/studio-group.webp" alt="小团体宣传页"></button>
+            <button class="sleeve" data-photo="studio-portrait"><img loading="lazy" draggable="false" width="1800" height="1012" src="images/studio-portrait.webp" alt="个人写真宣传页"></button>
+            <button class="sleeve" data-photo="studio-film"><img loading="lazy" draggable="false" width="1137" height="1850" src="images/studio-film.webp" alt="情侣写真宣传页"></button>
+          </div>
+          <div class="rackPosition" aria-hidden="true"></div>
         </div>
       </div>
     </div>
-    <div class="wrap entries">
-      <article id="product">
-        <h3>酷态科 <span>产品摄影</span></h3>
-        <p>为 CUKTECH 拍摄移动电源的金属外壳细节和桌面充电场景。</p>
-        <a href="gallery.html#brand">看 8 张作品 ↗</a>
-      </article>
-      <article id="birds">
-        <h3 id="content">学生通讯社 <span>副社长</span></h3>
-        <p>发起校园鸟类专题，统筹约 10 人制作图文、视频和鸟鸣图鉴。<br>学校官微阅读量超 <b>10 万</b>，入选人民网高校优秀校园新闻作品。</p>
-        <div><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读专题 ↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
-      </article>
-      <article id="club">
-        <h3 id="team">清泽天文社 <span>社长</span></h3>
-        <p>组建天文摄影部门，编写讲义，授课 <b>20 多小时</b>。两届任期招新约 200 人，社团获评校级十佳社团。</p>
-        <a href="gallery.html#nature">看星空作品 ↗</a>
-      </article>
+    <div class="scene" id="campus">
+      <div class="sceneBody wrap">
+        <h2>内容与运营</h2>
+        <div class="entries">
+          <article id="brand-work">
+            <h3>CUKTECH 酷态科 <span>合作达人</span></h3>
+            <p>拍摄移动电源产品图，展示金属机身细节和多设备同时充电的桌面场景。</p>
+          </article>
+          <article id="birds">
+            <h3 id="content">党委宣传部学生通讯社 <span>副社长</span></h3>
+            <p>专题入选<b>人民网 2023 年高校优秀校园新闻作品</b>，校官微阅读量超 <b>10 万</b>。我发起校园鸟类选题，统筹约 10 人制作图文、视频和鸟鸣图鉴。</p>
+            <div><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读专题 ↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
+          </article>
+          <article id="club">
+            <h3 id="team">清泽天文社 <span>社长</span></h3>
+            <p>组建天文摄影部，从零开发天文摄影课程，累计授课 <b>60 余小时</b>。任内招新 <b>200 余人</b>，组织中秋赏月等多场大型观测活动，社团获评校级十佳社团。</p>
+            <a href="gallery.html#nature">看星空作品 ↗</a>
+          </article>
+        </div>
+        <footer id="contact">
+          <div class="ending">
+            <div><h2>找到我</h2><a class="mail" href="mailto:3182734013@qq.com">3182734013@qq.com</a></div>
+            <div class="sources">
+              <a href="https://www.instagram.com/hanxiang_photographer/" target="_blank" rel="noopener">Instagram ↗</a>
+              <a href="https://www.xiaohongshu.com/user/profile/612496dd0000000001002c92" target="_blank" rel="noopener">小红书 ↗</a>
+              <a href="https://github.com/HANMOSHENG-coder" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="credit"><span>© 韩享 HAN XIANG</span><a href="#home">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div>
+        </footer>
+      </div>
     </div>
   </section>
 </main>
-<footer class="wrap" id="contact">
-  <div class="ending"><h2>联系我</h2><div class="sources"><a href="https://www.xiaohongshu.com/user/profile/612496dd0000000001002c92" target="_blank" rel="noopener">小红书私信 ↗</a><a href="https://github.com/HANMOSHENG-coder" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-  <div class="credit"><span>© 韩享 HAN XIANG</span><a href="#home">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div>
-</footer>
 <dialog id="viewer" aria-label="影像展厅">
   <button class="circle exit" data-close aria-label="退出展厅"><svg><use href="#exit"/></svg></button>
   <div class="canvas"><img alt="" id="fullImage"></div>
-  <div class="controls"><div><small id="photoIndex"></small><h3 id="photoTitle"></h3></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
+  <div class="controls"><div><small id="photoIndex" aria-live="polite"></small></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 <dialog id="assistant" aria-labelledby="askTitle">
   <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="关闭问答"><svg><use href="#exit"/></svg></button></div>
