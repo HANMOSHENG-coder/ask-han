@@ -7,12 +7,12 @@
 <meta name="description" content="我是韩享，住在上海。这里是我做的 AI 工具、带过的社团、和朋友一起做的生意，以及一些在山里拍到的星星。">
 <meta property="og:title" content="HAN XIANG · 韩享的个人档案">
 <meta property="og:description" content="从一份 PDF 到一场月全食，看看我把时间花在了哪里。">
-<meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/orion-sm.webp">
+<meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/look-up-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/">
 <title>韩享 HAN XIANG — Ask Han</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="main.js?v=2"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -24,6 +24,7 @@
 </svg>
 <a class="skip" href="#about">跳过封面</a>
 <header class="top">
+  <div class="progress" aria-hidden="true"></div>
   <a class="logo" href="#home" aria-label="韩享，回到首页"><img style="filter:url(#ink)" src="images/sign.webp" width="84" height="60" alt="韩享"></a>
   <nav aria-label="章节" id="chapters">
     <a href="#about">关于我</a><a href="#projects">项目</a><a href="#stories">经历</a><a href="#photos">影像</a>
@@ -32,9 +33,9 @@
   <button id="hamburger" aria-expanded="false" aria-controls="chapters" aria-label="开关导航"><span></span><span></span></button>
 </header>
 <main>
-  <section class="hero" id="home" aria-label="韩享的个人档案">
+  <section class="hero" id="home" data-sky="look-up" aria-label="韩享的个人档案">
     <div class="scenery">
-     <picture><source media="(max-width: 700px)" srcset="images/orion-sm.webp"><img class="sky" src="images/orion.webp" fetchpriority="high" alt="猎户座下，车与人站在山脊上"></picture>
+     <picture class="current"><source media="(max-width: 700px)" srcset="images/look-up-sm.webp"><img class="sky" data-id="look-up" src="images/look-up.webp" fetchpriority="high" alt="仰望猎户，车和人停在星空下的山脊上"></picture>
     </div>
     <div class="intro">
       <div class="eyebrow geo"><span class="dot"></span>SHANGHAI, CN <i></i> <time id="time">UTC+8</time></div>
@@ -44,8 +45,9 @@
     <div class="heroBar">
       <a class="descend" href="#about"><span><svg class="down"><use href="#arrow"/></svg></span>向下探索</a>
       <div class="carousel" aria-label="封面摄影">
-        <button class="see" data-photo="orion" aria-live="polite"><span>猎户座下</span> <svg><use href="#expand"/></svg></button>
-        <div class="meter"><b>01</b><i></i>03</div>
+        <button class="see" data-photo="look-up" aria-label="放大《仰望猎户》"><span>仰望猎户</span> <svg><use href="#expand"/></svg></button>
+        <div class="meter"><b>01</b><i></i>04</div>
+        <button class="playback" aria-label="暂停轮播"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12"/></svg></button>
         <button class="circle" data-dir="-1" aria-label="上一张封面"><svg class="back"><use href="#arrow"/></svg></button>
         <button class="circle" data-dir="1" aria-label="下一张封面"><svg><use href="#arrow"/></svg></button>
       </div>
@@ -86,7 +88,8 @@
     <div class="eyebrow label">03 &nbsp; / &nbsp; FIELD NOTES</div>
     <h2>和一群人做的事</h2>
     <div class="notes">
-      <article id="birds"><img loading="lazy" src="images/bird.webp" alt="枝条和红果间的一只小鸟，韩享摄">
+      <article id="birds">
+        <button class="photo portrait" data-photo="campus-bird" aria-label="放大校园鸟类摄影"><img loading="lazy" src="images/campus-bird.webp" alt="暖黄色背景下，蓝灰色小鸟站在岩石上"><svg><use href="#expand"/></svg></button>
         <div class="copy">
           <small>校园媒体 &nbsp; / &nbsp; 学生通讯社副社长</small>
           <h3>校园里的鸟，能让多少人停下来？</h3>
@@ -105,24 +108,34 @@
           <p>两届任期里，我和 3 至 7 人的管理团队招了约 200 名新成员，建立了器材借还制度。社团获评校级十佳社团。</p>
         </div>
       </article>
-      <article id="studio" class="textOnly">
-        <div class="numbers delta"><b>Δ</b><em>Delta Studio</em><small>2022 — 2024 &nbsp; / &nbsp; 太原</small></div>
+      <article id="studio">
+        <button class="posters" data-photo="delta" aria-label="查看 Delta Studio 宣传设计和套餐表">
+          <img class="poster-back" src="images/delta.webp" loading="lazy" alt="Delta Studio 2023 年黑白宣传封面">
+          <span class="poster-front"><img src="images/caps.webp" loading="lazy" alt="毕业季宣传页局部，抛向空中的学士帽"><img src="images/class-list.webp" loading="lazy" alt="班级毕业照套餐价目表"></span>
+          <svg><use href="#expand"/></svg>
+        </button>
         <div class="copy">
-          <small>校园创业 &nbsp; / &nbsp; 摄影工作室创始人</small>
-          <h3>同学们订毕业照时，在担心什么？</h3>
-          <p>大家最难判断的是，样片好看，轮到自己能不能也拍好。我和两位朋友办了工作室，把摄影平台签约经历作为合作门槛，在预约时就讲清楚服装、路线和交付时间。</p>
-          <p>我做广告、定价、接单，也拿相机拍。学士服零租一套要 8 至 15 元，我找到长期合作的供应商，按每套 2 至 3 元租。我们把班级套餐定在 1,300 元左右，两周内交片。</p>
-          <p>回头看，发在微博上的广告带来的订单很少，真正让生意做下去的是熟人和老客户的介绍。</p>
+          <small>2022 — 2024 &nbsp; / &nbsp; 摄影工作室创始人</small>
+          <h3>我们为什么叫 Delta Studio？</h3>
+          <p>太原理工有三个校区，和我一起办工作室的还有两位朋友。三个校区，三个合伙人，刚好是一个三角形。我们选了希腊字母 Δ 做标志。</p>
+          <p>同学们订毕业照，最难判断的是样片和拿到手的照片能不能一样好。我们只和有摄影平台签约经历的摄影师合作。我负责设计宣传页、定价、接单，也拿相机拍。</p>
+          <p>2023 年，我把班级照分成每人 35、49、65 元三档。服装、航拍、跟拍时长和精修张数都列在同一页，班委拿去就能和全班商量。</p>
+          <button class="lineLink" data-photo="class-list">翻看当年的套餐表 <svg class="angle"><use href="#arrow"/></svg></button>
         </div>
       </article>
       <article id="brand">
-        <img src="images/power.webp" loading="lazy" alt="摄影器材包里的蓝色酷态科移动电源，韩享摄">
+        <div class="contactSheet" role="group" aria-label="酷态科产品摄影选片">
+          <button data-photo="cuktech-metal"><img loading="lazy" src="images/cuktech-metal.jpg" alt="暗色背景中的银色移动电源"></button>
+          <button data-photo="cuktech-flatlay"><img loading="lazy" src="images/cuktech-flatlay.jpg" alt="移动电源与数码设备的俯拍"></button>
+          <button data-photo="cuktech-desk"><img loading="lazy" src="images/cuktech-desk.jpg" alt="移动电源在笔记本电脑旁供电"></button>
+          <button data-photo="cuktech-charging"><img loading="lazy" src="images/cuktech-charging.jpg" alt="同时连接手机和电脑的移动电源"></button>
+        </div>
         <div class="copy">
-          <small>商业摄影 &nbsp; / &nbsp; 酷态科内容合作</small>
-          <h3>一晚的银河，要用多少电？</h3>
-          <p>在山西荷叶坪等云海时，大雾把山顶整个罩住了。镜头结了露，得靠除雾带加热。等到雾散，能拍的时间只有一小会儿。</p>
-          <p>给酷态科拍产品图时，我把移动电源和自己的摄影器材放在一起，又把相机、赤道仪和除雾带的供电经验写进拍摄手记。</p>
-          <button class="lineLink" data-photo="mist">看那晚的银河 <svg class="angle"><use href="#arrow"/></svg></button>
+          <small>商业摄影 &nbsp; / &nbsp; CUKTECH 酷态科</small>
+          <h3>从黑底静物到一张书桌</h3>
+          <p>在黑色背景上，一道亮边就能勾出移动电源金属外壳的弧度。旁边放上手表和耳机，大小也有了参照。</p>
+          <p>换到木桌上，我想让人一眼看懂它怎么用。电脑接在一头，手机屏幕亮起绿色的充电环，两根线把画面里的三件东西连在了一起。</p>
+          <button class="lineLink" data-photo="cuktech-metal">查看整组作品 · 8 张 <svg class="angle"><use href="#arrow"/></svg></button>
         </div>
       </article>
     </div>
@@ -141,13 +154,24 @@
         <a class="lineLink" href="https://www.xinhuanet.com/tech/20260302/52a43e2e562f4b47b23cedcd98c83e03/c.html" target="_blank" rel="noopener">查看新华网署名原文 <svg class="angle"><use href="#arrow"/></svg></a>
       </div>
     </div>
-    <p class="byline">我也在小红书和抖音分享拍星的过程，加入了星联 CSVA 星海讲师团。2025 年，星球研究所主动联系我，购买了一份摄影素材。</p>
+    <p class="byline">我也在小红书和抖音分享拍星的过程，加入了星联 CSVA 星海讲师团。</p>
     <div class="prints">
       <button data-photo="dish" class="photo"><img loading="lazy" src="images/dish.webp" alt="乌鲁木齐南山天文台"><span>南山天文台</span></button>
       <button data-photo="comet" class="photo"><img loading="lazy" src="images/comet.webp" alt="库伦淖尔上空的彗星"><span>紫金山–阿特拉斯彗星</span></button>
       <button data-photo="forest" class="photo"><img loading="lazy" src="images/forest.webp" alt="新疆禾木的星空之门"><span>星空之门</span></button>
       <button data-photo="nebula" class="photo"><img loading="lazy" src="images/nebula.webp" alt="猎户座大星云"><span>猎户座大星云</span></button>
     </div>
+    <article id="planets" class="recognition">
+      <button class="photo" data-photo="planets-2025" aria-label="放大 2025 年星球研究所合作摄影师证书">
+        <img src="images/planets-2025.webp" alt="2025 年星球研究所合作摄影师证书，韩享" width="1080" height="1528" loading="lazy">
+      </button>
+      <div class="copy">
+        <small>2025 &nbsp; / &nbsp; 摄影合作</small>
+        <h3>星球研究所合作摄影师</h3>
+        <p>2025 年，星球研究所主动联系我，购买了我的一份摄影素材。</p>
+        <button class="lineLink" data-photo="planets-2025">查看合作证书 <svg class="angle"><use href="#arrow"/></svg></button>
+      </div>
+    </article>
   </section>
 </main>
 <footer class="wrap" id="contact">
