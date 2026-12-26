@@ -15,16 +15,22 @@ if (photos.length) {
 if (sleeves.length) {
   collections.push({items:sleeves.map(btn=>[btn.dataset.photo,btn.querySelector('img').alt])});
 }
+const reports = all('.reports img');
+const reportSet = {items:reports.map(img=>[(img.dataset.asset||img.getAttribute('src')).split('/').pop().split('.')[0],img.alt])};
+if(reports.length) collections.push(reportSet);
 const viewer = $('#viewer');
+const originalLabel=viewer.getAttribute('aria-label');
 let currentPhoto=0, collection=collections[0];
 function showImage(index){
   const {items}=collection;
   currentPhoto=(index+items.length)%items.length;
   const [id,alt]=items[currentPhoto];
   viewer.classList.toggle('single',items.length===1);
+  viewer.classList.toggle('report',collection===reportSet);
+  viewer.setAttribute('aria-label',collection===reportSet ? alt : originalLabel);
   $('#fullImage').alt=alt;
   $('#fullImage').src='images/'+id+'.webp';
-  $('#photoIndex').textContent=items.length>1?pad(currentPhoto+1)+' / '+pad(items.length):'';
+  $('#photoIndex').textContent=items.length>1?(collection===reportSet?alt+'　':'')+pad(currentPhoto+1)+' / '+pad(items.length):'';
   if(!viewer.open) viewer.showModal();
   else if (sleeves.some(item=>item.dataset.photo===id)) viewer.dispatchEvent(new CustomEvent('posterchange',{detail:id}));
 }

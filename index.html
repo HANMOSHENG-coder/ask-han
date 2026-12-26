@@ -13,10 +13,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="viewer.js?v=6"></script>
-<script defer src="main.js?v=6"></script>
-<script defer src="rack.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="viewer.js?v=7"></script>
+<script defer src="main.js?v=7"></script>
+<script defer src="rack.js?v=7"></script>
+<script defer src="flow.js?v=7"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +49,7 @@
     <div class="intro">
       <div class="eyebrow geo"><span class="dot"></span>SHANGHAI, CN <i></i> <time id="time">UTC+8</time></div>
       <h1 id="name">HAN XIANG</h1>
-      <p>我是韩享，软件工程师，也做内容运营和商业化。</p>
+      <p>我是韩享，做 AI 工具、内容运营，也开过摄影工作室。</p>
       <p class="school">太原理工大学 <strong>211 工程 · 双一流</strong> 软件工程本科</p>
     </div>
     <span class="scrollCue" aria-hidden="true"></span>
@@ -57,19 +58,37 @@
     <div class="wrap sceneBody">
       <div class="heading" id="tech"><h2 id="projectTitle">工程项目</h2></div>
       <div class="mini" id="degree">
-        <div class="row"><h3>高校毕业生就业流向分析系统</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
-        <p>对岗位类别、薪资等混合特征做 FAMD 降维，用 <span class="together">K-Means</span> 和层次聚类分析就业流向。通过轮廓系数评估聚类质量，用地图对比各群体的就业城市分布。</p>
+        <div class="research">
+          <div class="row"><h3>高校毕业生就业流向分析系统</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
+          <p>工作相似的毕业生，去了哪些城市？</p>
+          <p>用 FAMD 和 <span class="together">K-Means</span> 按岗位、单位类型和薪资分组，再比较各组的就业城市。</p>
+          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">查看运行界面 ↗</button>
+          <div class="reports" hidden>
+              <img hidden loading="lazy" src="images/flow-report.webp" alt="聚类分析报告">
+              <img hidden loading="lazy" src="images/flow-scatter.webp" alt="三维散点图">
+              <img hidden loading="lazy" src="images/flow-groups.webp" alt="各组人数">
+              <img hidden loading="lazy" src="images/flow-map.webp" alt="就业地分布">
+          </div>
+        </div>
+        <figure class="flow">
+          <canvas role="img" aria-label="以 240 条模拟记录回放 FAMD 与 K-Means。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。">以 240 条模拟记录回放 FAMD 与 K-Means。三组分别有 34、152、54 人，轮廓系数为 0.406。上海 54 人，北京和杭州各 45 人，深圳 37 人，成都 30 人，南京 29 人。</canvas>
+          <div class="playhead">
+            <button type="button" aria-label="暂停动画"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10"/><path class="resume" d="M4 2l9 6-9 6z"/></svg></button>
+            <input aria-label="演示进度（秒）" type="range" min="0" max="15" value="0" step="0.05">
+          </div>
+        </figure>
       </div>
       <div class="mini" id="router">
         <div class="row"><h3>iOS 家庭网络组件</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
+        <p>在手机桌面查看路由器状态和剩余流量。</p>
       </div>
       <div class="mini" id="kit">
         <div class="row"><h3>PDF → Markdown 自动化</h3><code>Python · Codex Skill · Obsidian</code></div>
-        <p>自动拆分长 PDF、批量调用解析接口，按章节生成带插图的 Markdown 和校读清单。已处理 <b>50 余份</b>资料，可用于 RAG 文档预处理。</p>
+        <p>批量解析 PDF，自动分章并标出疑似遗漏的段落和公式。已处理 <b>50 余份</b>资料，可用于 RAG 文档预处理。</p>
         <div class="tools">
           <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">下载 Skill <svg class="down"><use href="#arrow"/></svg></a>
           <button class="lineLink" id="copy">复制试用指令</button>
-          <span>本地示例无需密钥</span>
+          <span>离线示例无需密钥</span>
         </div>
         <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
       </div>
@@ -83,7 +102,7 @@
             <small>2022 — 2024　 /　 联合创始人</small>
             <h2>Delta Studio</h2>
           </div>
-          <p>和两位朋友经营校园摄影工作室，承接约 50 单毕业照。<br>我负责宣传设计、客户洽谈和拍摄交付。</p>
+          <p>为稳定出片质量，我们只招募平台签约摄影师，统一拍摄和交付标准。我负责宣传，协调供应商并跟进客户交付。三年承接约 <b>50 单</b>，主要来自熟人和转介绍。</p>
         </div>
         <div class="rack" role="region" aria-label="Delta Studio 2023 年宣传海报" aria-roledescription="海报架">
           <div class="sleeves">
@@ -101,19 +120,19 @@
       <div class="sceneBody wrap">
         <h2>内容与运营</h2>
         <div class="entries">
-          <article id="brand-work">
-            <h3>CUKTECH 酷态科 <span>合作达人</span></h3>
-            <p>拍摄移动电源产品图，展示金属机身细节和多设备同时充电的桌面场景。</p>
-          </article>
           <article id="birds">
             <h3 id="content">党委宣传部学生通讯社 <span>副社长</span></h3>
-            <p>专题入选<b>人民网 2023 年高校优秀校园新闻作品</b>，校官微阅读量超 <b>10 万</b>。我发起校园鸟类选题，统筹约 10 人制作图文、视频和鸟鸣图鉴。</p>
+            <p>我策划《鸟解一下》，统筹约 10 人，将一年积累的校园鸟类影像做成有声图鉴。爱鸟周上线，校官微阅读量超 <b>10 万</b>，入选<b>人民网 2023 年高校优秀校园新闻作品</b>。</p>
             <div><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">读专题 ↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">入选名单 ↗</a></div>
           </article>
           <article id="club">
             <h3 id="team">清泽天文社 <span>社长</span></h3>
-            <p>组建天文摄影部，从零开发天文摄影课程，累计授课 <b>60 余小时</b>。任内招新 <b>200 余人</b>，组织中秋赏月等多场大型观测活动，社团获评校级十佳社团。</p>
+            <p>组建天文摄影部，从零设计课程，授课 <b>60 余小时</b>。任内招新 <b>200 余人</b>，组织中秋赏月等观测活动，社团获评校级十佳社团。</p>
             <a href="gallery.html#nature">看星空作品 ↗</a>
+          </article>
+          <article id="brand-work">
+            <h3>CUKTECH 酷态科 <span>合作达人</span></h3>
+            <p>为酷态科拍摄移动电源产品图，呈现金属质感和多设备充电场景。</p>
           </article>
         </div>
         <footer id="contact">
@@ -140,7 +159,7 @@
   <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="关闭问答"><svg><use href="#exit"/></svg></button></div>
   <div class="chat">
     <h2>想了解我哪一面？</h2><p>输入问题，查找我的公开经历。回答来自预先整理的档案，只在浏览器里匹配关键词。</p>
-    <div class="topics"><button>做过哪些软件项目？</button><button>带过团队吗？</button><button>工作室做过什么？</button><button>有可试用的工具吗？</button></div>
+    <div class="topics"><button>怎么验证用户需求？</button><button>带过团队吗？</button><button>工作室做过什么？</button><button>有可试用的工具吗？</button></div>
     <div id="answer" aria-live="polite"></div>
   </div>
   <form id="question"><label><input aria-label="向韩享提问" placeholder="问问项目、经历或摄影…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="查找答案"><svg class="up"><use href="#arrow"/></svg></button></form>

@@ -13,10 +13,11 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="viewer.js?v=6"></script>
-<script defer src="main.js?v=6"></script>
-<script defer src="rack.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="viewer.js?v=7"></script>
+<script defer src="main.js?v=7"></script>
+<script defer src="rack.js?v=7"></script>
+<script defer src="flow.js?v=7"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -48,7 +49,7 @@
     <div class="intro">
       <div class="eyebrow geo"><span class="dot"></span>SHANGHAI, CN <i></i> <time id="time">UTC+8</time></div>
       <h1 id="name">HAN XIANG</h1>
-      <p>I build software. I’ve also led editorial projects and run a photography studio.</p>
+      <p>I build AI tools. I’ve led a student newsroom and co-founded a photo studio.</p>
       <p class="school"><span>Taiyuan University of Technology · Software Engineering</span><strong>Project 211 · Double First-Class</strong></p>
     </div>
     <span class="scrollCue" aria-hidden="true"></span>
@@ -57,19 +58,37 @@
     <div class="wrap sceneBody">
       <div class="heading" id="tech"><h2 id="projectTitle">Software projects</h2></div>
       <div class="mini" id="degree">
-        <div class="row"><h3>Graduate employment dashboard</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
-        <p>I used FAMD to reduce the dimensionality of job and salary data, evaluated K-Means and hierarchical clustering with silhouette scores, and mapped graduate destinations.</p>
+        <div class="research">
+          <div class="row"><h3>Graduate employment dashboard</h3><code>Python · Django · scikit-learn · Vue · ECharts</code></div>
+          <p>Where do similar jobs take graduates?</p>
+          <p>I used FAMD and K-Means to group graduates by role, employer type and pay, then compared cities.</p>
+          <button type="button" class="lineLink" data-photo="flow-report" aria-haspopup="dialog">See the dashboard ↗</button>
+          <div class="reports" hidden>
+              <img hidden loading="lazy" src="images/flow-report.webp" alt="Analysis report">
+              <img hidden loading="lazy" src="images/flow-scatter.webp" alt="3D projection">
+              <img hidden loading="lazy" src="images/flow-groups.webp" alt="Group sizes">
+              <img hidden loading="lazy" src="images/flow-map.webp" alt="Destinations">
+          </div>
+        </div>
+        <figure class="flow">
+          <canvas role="img" aria-label="FAMD and K-Means on 240 simulated records. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.">FAMD and K-Means on 240 simulated records. Groups of 34, 152 and 54, with a silhouette of 0.406. Shanghai 54, Beijing and Hangzhou 45 each, Shenzhen 37, Chengdu 30, Nanjing 29.</canvas>
+          <div class="playhead">
+            <button type="button" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10"/><path class="resume" d="M4 2l9 6-9 6z"/></svg></button>
+            <input aria-label="Animation time in seconds" type="range" min="0" max="15" value="0" step="0.05">
+          </div>
+        </figure>
       </div>
       <div class="mini" id="router">
         <div class="row"><h3>Home network widget for iOS</h3><code>JavaScript · Scriptable · OpenWrt · REST API</code></div>
+        <p>Router status and data left, at a glance.</p>
       </div>
       <div class="mini" id="kit">
         <div class="row"><h3>PDF → Markdown automation</h3><code>Python · Codex Skill · Obsidian</code></div>
-        <p>Automated PDF splitting, batch parsing and chapter export to Markdown with images and a review checklist. Processed <b>50+ documents</b> for my knowledge base. The files can also feed a RAG pipeline.</p>
+        <p>I automated chapter exports for <b>50+ PDFs</b> and flagged possible omissions for review.</p>
         <div class="tools">
           <a id="zip" class="lineLink" href="Han-PDF-Skill.zip" download="Han-PDF-Skill.zip">Download skill <svg class="down"><use href="#arrow"/></svg></a>
           <button class="lineLink" id="copy">Copy prompt</button>
-          <span>No key needed for the demo</span>
+          <span>Offline demo</span>
         </div>
         <textarea readonly hidden id="prompt" aria-label="Demo prompt">Extract the attached Han-PDF-Skill.zip into a separate directory. Read README.md and the code. Install the dependencies in a Python 3.12 virtual environment. Run only the local mock example in demo.py. Do not upload files or call cloud services. Open notes/index.md and show the chapter notes and review checklist, including source page numbers for any possible omissions.</textarea><div id="notice" role="status"></div>
       </div>
@@ -83,7 +102,7 @@
             <small>2022 — 2024 &nbsp; / &nbsp; CO-FOUNDER</small>
             <h2>Delta Studio</h2>
           </div>
-          <p>Two friends and I ran a campus photo studio. We took on about 50 graduation shoots. I designed the ads, worked with clients and delivered the photographs.</p>
+          <p>We recruited photographers signed to established platforms and set shared delivery standards. I managed promotion, suppliers and clients. Most of our <b>roughly 50 bookings</b> came through referrals and personal contacts.</p>
         </div>
         <div class="rack" role="region" aria-label="Delta Studio posters, 2023" aria-roledescription="poster carousel">
           <div class="sleeves">
@@ -101,19 +120,19 @@
       <div class="sceneBody wrap">
         <h2>Media and leadership</h2>
         <div class="entries">
-          <article id="brand-work">
-            <h3>CUKTECH <span>Brand collaborator</span></h3>
-            <p>Shot product details and desk scenes showing a power bank charging multiple devices.</p>
-          </article>
           <article id="birds">
             <h3 id="content">Student News Agency <span>Vice President · University Publicity Department</span></h3>
-            <p><b>People.cn</b> selected our campus bird guide for its 2023 journalism honors. It drew <b>100,000+ reads</b> on WeChat. I pitched the story and led about ten contributors.</p>
+            <p>I led a team of ten to turn a year of photos into a campus birdsong guide. It drew <b>100,000+ reads</b> on WeChat and earned <b>People.cn’s 2023 campus journalism recognition</b>.</p>
             <div><a href="https://mp.weixin.qq.com/s/owHgKNxZlOMTIkXVEai6Bg" target="_blank" rel="noopener">Read story ↗</a><a href="https://www.cup.edu.cn/news/jj/93ffc78fb8dc4f10955347a4373d559b.htm" target="_blank" rel="noopener">Recognition ↗</a></div>
           </article>
           <article id="club">
             <h3 id="team">Qingze Astronomy Club <span>President</span></h3>
-            <p>Built the astrophotography program and taught <b>60+ hours</b>. We recruited <b>200+ members</b>, held public observing nights and ranked among the university’s top ten clubs.</p>
+            <p>I started an astrophotography program and taught <b>60+ hours</b>. We recruited <b>200+ members</b>, hosted stargazing nights and became a top-ten club.</p>
             <a href="gallery-en.html#nature">View gallery ↗</a>
+          </article>
+          <article id="brand-work">
+            <h3>CUKTECH <span>Brand collaborator</span></h3>
+            <p>I shot product details and multi-device charging scenes.</p>
           </article>
         </div>
         <footer id="contact">
@@ -140,7 +159,7 @@
   <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="Close Ask Han"><svg><use href="#exit"/></svg></button></div>
   <div class="chat">
     <h2>What would you like to know?</h2><p>Search my profile by keyword. Your questions stay in this browser.</p>
-    <div class="topics"><button>What have you built?</button><button>Have you led a team?</button><button>How did the studio work?</button><button>Can I try a tool?</button></div>
+    <div class="topics"><button>How did you test demand?</button><button>Have you led a team?</button><button>How did the studio work?</button><button>Can I try a tool?</button></div>
     <div id="answer" aria-live="polite"></div>
   </div>
   <form id="question"><label><input aria-label="Ask Han a question" placeholder="Ask about projects, work or photos…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="Search"><svg class="up"><use href="#arrow"/></svg></button></form>
