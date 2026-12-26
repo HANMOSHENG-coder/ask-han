@@ -140,7 +140,7 @@ $('#copy').onclick = async () => {
   }
 };
 
-// All answers are selected from this fixed, public collection. Nothing is sent to a server.
+// Curated answers for exact questions and the offline fallback.
 const archive=english ? [
  ['introduce aboutyou hanxiang whoareyou education university degree college shanghai based located','I’m Han Xiang. I graduated from Taiyuan University of Technology in 2025 with a degree in software engineering. I’m based in Shanghai.','About me','#about'],
  ['project built build develop software engineering technical code coding programming','I built a graduate employment dashboard, an iOS home network widget and a tool that organizes PDF documents into Markdown notes.','Software projects','#projects'],
@@ -172,12 +172,6 @@ const archive=english ? [
  ['星空 摄影 画廊 影像 银河 照片 拍星 相机 天文 作品 爱好 兴趣 星空摄影 彗星 图片 荷叶坪 猎户 触摸星辰 星联 csva 夜空中国 视觉中国 图虫 签约','我是星联 CSVA、夜空中国摄影师，也是视觉中国和图虫的签约摄影师。我的月全食照片曾由新华社发布。','看摄影作品','gallery.html'],
  ['联系 找你 找到你 小红书 github instagram 邮件 email 私信 账号 主页 邮箱 电话 微信号','可以给我发邮件到 3182734013@qq.com，也可以通过 Instagram 或小红书私信我。','去联系方式','#contact']
 ];
-const assistant=$('#assistant');
-const field=$('#question input');
-all('[data-ask]').forEach(button=>button.onclick=()=>{
-  assistant.showModal();
-  if(matchMedia('(pointer:fine)').matches) field.focus({preventScroll:true});
-});
 // Handle questions about outcomes before matching general words like "project".
 // Keep unknown metrics out of the profile. All examples are personal or simulated.
 function specificAnswer(query){
@@ -214,8 +208,8 @@ function specificAnswer(query){
         ['', 'The tool checks Markdown against the parser output. In the offline example it flags one paragraph and one equation on page 3 for manual review.','Try the demo','#kit']);
     }
     if(!/ask\s*han|回答|问答|大模型|幻觉|模型|ai|chat|answer|llm|model|hallucinat/.test(q))return undefined;
-    return local(['','Ask Han 目前在浏览器里用关键词检索我写好的回答，没有接入大模型，也没有统计过回答准确率。','联系我','#contact'],
-      ['','Ask Han matches keywords to answers I wrote. It runs locally, without a language model. I haven’t measured its accuracy yet.','Contact','#contact']);
+    return local(['','Ask Han 在浏览器内用小模型识别岗位需求，从公开档案中选取事实和作品。问答结合语义检索和预写答案，不调用云端大模型。','联系我','#contact'],
+      ['','A local classifier identifies the role and required skills. Ask Han retrieves matching examples from my public archive and uses checked answers. It does not call a cloud language model.','Contact','#contact']);
   }
   if(/转化率|增长率|营收|利润|收入|付费率|成本多少|转化数据|销售额|conversion rate|revenue|profit|growth rate/.test(q))return null;
   if(/ai\s*(产品|工具|运营|应用|项目)|人工智能|\bai (tools?|projects?|products?|operations?)\b/.test(q)){
@@ -224,44 +218,3 @@ function specificAnswer(query){
   }
   return undefined;
 }
-
-function answer(question){
-  const q=question.trim().toLowerCase().replace(/\s/g,'');
-  if(!q) return;
-  const specific=specificAnswer(question);
-  const matches=specific===null?[]:specific?[{body:specific[1],label:specific[2],target:specific[3]}]:archive.map(([tags,body,label,target])=>{
-    const score=tags.split(' ').reduce((total,tag)=>total+((q.includes(tag)||(tag==='关于你'&&['韩享','hanxiang','你好'].includes(q)))?Math.min(6,tag.length):0),0);
-    return {score,body,label,target};
-  }).filter(row=>row.score>0).sort((a,b)=>b.score-a.score);
-  const result=$('#answer');
-  const title=document.createElement('b');
-  title.textContent=question;
-  result.replaceChildren(title);
-  const text=document.createElement('p');
-  if(matches.length===0){
-    text.textContent=english ? 'I don’t have that information in my profile. Try “PDF”, “studio” or “photography”.' : '公开档案里暂时没有这个问题的答案。可以换个关键词，比如「知识库」「带团队」或「星空摄影」。';
-    result.append(text);
-  } else {
-    const best=matches[0];
-    text.textContent=best.body;
-    result.append(text);
-    const action=document.createElement('button');
-    action.className='lineLink';
-    action.textContent=best.label+' ↗';
-    action.onclick=()=>{
-      assistant.close();
-      if (best.target.startsWith(galleryPage)) { location.assign(best.target); return; }
-      const target=$(best.target);
-      target.tabIndex=-1;
-      target.focus({preventScroll:true});
-      const scene = target.closest('.scene') || target;
-      (scene.offsetHeight <= innerHeight + 1 ? scene : target).scrollIntoView({block:'start'});
-    };
-    result.append(action);
-  }
-  field.value='';
-  field.blur();
-  $('.chat').scrollTop=$('.chat').scrollHeight;
-}
-$('#question').onsubmit=e=>{e.preventDefault();answer(field.value)};
-all('.topics button').forEach(btn=>btn.onclick=()=>answer(btn.textContent));

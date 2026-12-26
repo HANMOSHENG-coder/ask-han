@@ -13,11 +13,19 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="viewer.js?v=7"></script>
-<script defer src="main.js?v=9"></script>
+<script defer src="main.js?v=10"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=9"></script>
+<script defer src="flow.js?v=10"></script>
+<link rel="stylesheet" href="ask.css?v=10">
+<script defer src="facts.js?v=10"></script>
+<script defer src="portfolio.js?v=10"></script>
+<script defer src="match.js?v=10"></script>
+<script defer src="semantic.js?v=10"></script>
+<script defer src="ocr.js?v=10"></script>
+<script defer src="dialogue.js?v=10"></script>
+<script defer src="ask.js?v=10"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +44,7 @@
     </nav>
     <div class="actions">
       <a class="language" lang="zh-CN" hreflang="zh-CN" href="index.html" aria-label="切换到中文">中</a>
-      <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+      <button class="ask" data-ask title="Paste a job description or screenshot to tailor this portfolio" type="button" aria-haspopup="dialog"><svg><use href="#spark"/></svg>Ask Han</button>
     </div>
   </div>
 </header>
@@ -153,13 +161,60 @@
   <div class="controls"><div><small id="photoIndex" aria-live="polite"></small></div><button class="circle" data-step="-1" aria-label="Previous image"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="Next image"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 <dialog id="assistant" aria-labelledby="askTitle">
-  <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="Close Ask Han"><svg><use href="#exit"/></svg></button></div>
-  <div class="chat">
-    <h2>What would you like to know?</h2><p>Search my profile by keyword. Your questions stay in this browser.</p>
-    <div class="topics"><button>How did you test demand?</button><button>Have you led a team?</button><button>How did the studio work?</button><button>Can I try a tool?</button></div>
-    <div id="answer" aria-live="polite"></div>
+  <div class="askBar">
+    <div id="askTitle" tabindex="-1"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Ask Han</div>
+    <div class="askSwitch" aria-label="Mode">
+      <button type="button" data-mode="jd" aria-pressed="true">Portfolio</button>
+      <button type="button" data-mode="chat" aria-pressed="false">Ask</button>
+    </div>
+    <button type="button" class="hanIcon" data-close aria-label="Close"><svg aria-hidden="true"><use href="#exit"/></svg></button>
   </div>
-  <form id="question"><label><input aria-label="Ask Han a question" placeholder="Ask about projects, work or photos…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="Search"><svg class="up"><use href="#arrow"/></svg></button></form>
+  <div class="askPanel" id="jdPanel">
+    <h2>A portfolio for your role</h2>
+    <form id="jdForm">
+      <textarea id="jdText" aria-label="Job description" placeholder="Paste a job description or drop a screenshot here…" maxlength="8000" rows="5" spellcheck="false" autocomplete="off"></textarea>
+      <input type="file" id="jdFile" hidden autocomplete="off" accept="image/png,image/jpeg,image/webp" multiple>
+      <div class="jdBottom">
+        <button type="button" id="pickImage"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.3" r="1.6"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>Add image</button>
+        <button type="button" id="jdClear" hidden>Clear</button>
+        <button type="submit" class="hanSolid" id="generate">Create portfolio <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="jdStatus" hidden><span id="jdMessage" role="status"></span><button type="button" id="jdCancel" hidden>Cancel</button><progress max="1" value="0" hidden></progress></div>
+    <div id="jdExamples"><small>Try an example</small><button data-sample="ai">AI product ops</button><button data-sample="content">Content</button><button data-sample="data">Data analysis</button></div>
+    <div class="askPrivacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8M10 12v2"/></svg>Text and images stay on this device</div>
+  </div>
+  <div id="chatPanel" hidden>
+    <div class="chat">
+      <div id="starter">
+        <h2>What would you like to know?</h2>
+        <div class="topics"></div>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+    <div class="askFoot"><span id="askStatus" role="status"></span><button id="forget" hidden>Clear chat</button></div>
+    <form id="question"><label><input aria-label="Ask Han a question" placeholder="Ask about projects, work or photography…" type="text" required spellcheck="false" autocomplete="off" maxlength="400"></label><button aria-label="Send"><svg class="up"><use href="#arrow"/></svg></button></form>
+  </div>
+</dialog>
+<dialog id="folio" aria-labelledby="folioTitle">
+  <div class="folioBar">
+    <button type="button" class="folioHome" id="folioClose"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg><span>Profile</span></button>
+    <div class="folioActions"><button type="button" id="folioEdit">Edit</button><button type="button" id="folioShare">Share<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7h-3v14h14V7h-3M12 15V2m-4 4 4-4 4 4"/></svg></button><button type="button" id="folioAsk"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Ask Han</button></div>
+  </div>
+  <div id="folioScroll" tabindex="0"></div>
+</dialog>
+<dialog id="arrange" class="hanSheet" aria-labelledby="editTitle">
+  <div class="askBar"><h2 id="editTitle">Edit selection</h2><button type="button" class="hanIcon" data-close aria-label="Close"><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
+  <div id="editBody"></div>
+  <div class="hanSave"><button id="jdBack">Change job description</button><button class="hanSolid" id="apply">Preview</button></div>
+</dialog>
+<dialog id="share" class="hanSheet" aria-labelledby="shareTitle">
+  <div class="askBar"><h2 id="shareTitle">Share portfolio</h2><button type="button" class="hanIcon" data-close aria-label="Close"><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
+  <div class="shareBody"><div id="sharePreview"></div>
+    <p>Only the role and selected work are shared. The job description, screenshots and chat stay private.</p>
+    <label><input id="shareUrl" aria-label="Share link" readonly></label>
+    <div class="shareFoot"><button id="shareLang" type="button"></button><span id="shareNote" role="status"></span><button type="button" class="hanSolid" id="copyUrl">Copy link</button></div>
+  </div>
 </dialog>
 </body>
 </html>

@@ -13,11 +13,19 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="viewer.js?v=7"></script>
-<script defer src="main.js?v=9"></script>
+<script defer src="main.js?v=10"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=9"></script>
+<script defer src="flow.js?v=10"></script>
+<link rel="stylesheet" href="ask.css?v=10">
+<script defer src="facts.js?v=10"></script>
+<script defer src="portfolio.js?v=10"></script>
+<script defer src="match.js?v=10"></script>
+<script defer src="semantic.js?v=10"></script>
+<script defer src="ocr.js?v=10"></script>
+<script defer src="dialogue.js?v=10"></script>
+<script defer src="ask.js?v=10"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +44,7 @@
     </nav>
     <div class="actions">
       <a class="language" lang="en" hreflang="en" href="en.html" aria-label="English">EN</a>
-      <button class="ask" data-ask><svg><use href="#spark"/></svg>Ask Han</button>
+      <button class="ask" data-ask title="粘贴岗位描述或截图，生成专属作品集" type="button" aria-haspopup="dialog"><svg><use href="#spark"/></svg>Ask Han</button>
     </div>
   </div>
 </header>
@@ -153,13 +161,60 @@
   <div class="controls"><div><small id="photoIndex" aria-live="polite"></small></div><button class="circle" data-step="-1" aria-label="上一幅作品"><svg class="back"><use href="#arrow"/></svg></button><button class="circle" data-step="1" aria-label="下一幅作品"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 <dialog id="assistant" aria-labelledby="askTitle">
-  <div class="modalTop"><div id="askTitle"><svg class="star"><use href="#spark"/></svg> Ask Han</div><button class="circle" data-close aria-label="关闭问答"><svg><use href="#exit"/></svg></button></div>
-  <div class="chat">
-    <h2>想了解我哪一面？</h2><p>输入问题，查找我的公开经历。回答来自预先整理的档案，只在浏览器里匹配关键词。</p>
-    <div class="topics"><button>怎么验证用户需求？</button><button>带过团队吗？</button><button>工作室做过什么？</button><button>有可试用的工具吗？</button></div>
-    <div id="answer" aria-live="polite"></div>
+  <div class="askBar">
+    <div id="askTitle" tabindex="-1"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Ask Han</div>
+    <div class="askSwitch" aria-label="模式">
+      <button type="button" data-mode="jd" aria-pressed="true">匹配岗位</button>
+      <button type="button" data-mode="chat" aria-pressed="false">提问</button>
+    </div>
+    <button type="button" class="hanIcon" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#exit"/></svg></button>
   </div>
-  <form id="question"><label><input aria-label="向韩享提问" placeholder="问问项目、经历或摄影…" type="search" required maxlength="220" autocomplete="off"></label><button aria-label="查找答案"><svg class="up"><use href="#arrow"/></svg></button></form>
+  <div class="askPanel" id="jdPanel">
+    <h2>按岗位看作品</h2>
+    <form id="jdForm">
+      <textarea id="jdText" aria-label="职位描述" placeholder="粘贴职位描述，或把招聘截图放进来…" maxlength="8000" rows="5" spellcheck="false" autocomplete="off"></textarea>
+      <input type="file" id="jdFile" hidden autocomplete="off" accept="image/png,image/jpeg,image/webp" multiple>
+      <div class="jdBottom">
+        <button type="button" id="pickImage"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.3" r="1.6"/><path d="m4 18 5-4 3 2 5-6 4 5"/></svg>上传截图</button>
+        <button type="button" id="jdClear" hidden>清空</button>
+        <button type="submit" class="hanSolid" id="generate">生成作品集 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="jdStatus" hidden><span id="jdMessage" role="status"></span><button type="button" id="jdCancel" hidden>取消</button><progress max="1" value="0" hidden></progress></div>
+    <div id="jdExamples"><small>试试示例</small><button data-sample="ai">AI 产品运营</button><button data-sample="content">内容运营</button><button data-sample="data">数据分析</button></div>
+    <div class="askPrivacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8M10 12v2"/></svg>文字和图片仅在本机处理</div>
+  </div>
+  <div id="chatPanel" hidden>
+    <div class="chat">
+      <div id="starter">
+        <h2>想了解我哪一面？</h2>
+        <div class="topics"></div>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+    <div class="askFoot"><span id="askStatus" role="status"></span><button id="forget" hidden>清空对话</button></div>
+    <form id="question"><label><input aria-label="向韩享提问" placeholder="问问项目、经历或摄影…" type="text" required spellcheck="false" autocomplete="off" maxlength="400"></label><button aria-label="发送"><svg class="up"><use href="#arrow"/></svg></button></form>
+  </div>
+</dialog>
+<dialog id="folio" aria-labelledby="folioTitle">
+  <div class="folioBar">
+    <button type="button" class="folioHome" id="folioClose"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg><span>个人主页</span></button>
+    <div class="folioActions"><button type="button" id="folioEdit">调整</button><button type="button" id="folioShare">分享<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7h-3v14h14V7h-3M12 15V2m-4 4 4-4 4 4"/></svg></button><button type="button" id="folioAsk"><svg class="star" aria-hidden="true"><use href="#spark"/></svg>Ask Han</button></div>
+  </div>
+  <div id="folioScroll" tabindex="0"></div>
+</dialog>
+<dialog id="arrange" class="hanSheet" aria-labelledby="editTitle">
+  <div class="askBar"><h2 id="editTitle">调整作品集</h2><button type="button" class="hanIcon" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
+  <div id="editBody"></div>
+  <div class="hanSave"><button id="jdBack">修改职位描述</button><button class="hanSolid" id="apply">查看作品集</button></div>
+</dialog>
+<dialog id="share" class="hanSheet" aria-labelledby="shareTitle">
+  <div class="askBar"><h2 id="shareTitle">分享作品集</h2><button type="button" class="hanIcon" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
+  <div class="shareBody"><div id="sharePreview"></div>
+    <p>链接只含岗位方向和所选作品，不含职位原文、截图或对话。</p>
+    <label><input id="shareUrl" aria-label="分享链接" readonly></label>
+    <div class="shareFoot"><button id="shareLang" type="button"></button><span id="shareNote" role="status"></span><button type="button" class="hanSolid" id="copyUrl">复制链接</button></div>
+  </div>
 </dialog>
 </body>
 </html>

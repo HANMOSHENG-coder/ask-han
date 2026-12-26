@@ -183,6 +183,7 @@ function draw(ctx,w,h,t,en){
 if(typeof module==='object' && module.exports) {
   module.exports={draw,duration}; return;
 }
+window.HanFlow=Object.freeze({draw,duration});
 const figure=document.querySelector('.flow');
 if(!figure) return;
 const canvas=figure.querySelector('canvas'), ctx=canvas.getContext('2d');
