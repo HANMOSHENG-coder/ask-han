@@ -95,5 +95,27 @@ function check(list,names){
     assert.deepEqual(out.skills,[]);
     assert.deepEqual(out.roles,[]);
   }
+  const {runInNewContext}=require('node:vm');
+  const {readFileSync}=require('node:fs');
+  for(const lang of ['zh-CN','en']){
+    const window={HanMatch:{analyze}};
+    const context={window,document:{documentElement:{lang}}};
+    for(const file of ['facts.js','portfolio.js'])runInNewContext(readFileSync(require.resolve('../'+file),'utf8'),context);
+    const plan=window.HanPlan;
+    for(const description of [
+      'AI 产品经理', 'AI Platform Product Manager', '文档解析产品经理', 'AI 平台开发工程师',
+      '数据工程师\n负责 OCR 文档解析与知识库预处理',
+      'Data Engineer\nBuild an OCR pipeline for document processing.'
+    ]){
+      const result=await plan.build(description);
+      assert.equal(result?.items[0].id,'handocs',description);
+      const code=plan.encode(result);
+      assert.equal(plan.encode(plan.decode(code)),code);
+      assert.equal(plan.describe(result.items[0]).title,'HanDocs');
+    }
+    for(const old of ['#work/1/ai/0/a0k4d2','#work/1/content/1/b6c8f7la','#work/1/data/5/d2k1'])assert.equal(plan.encode(plan.decode(old)),old);
+    assert.equal(plan.decode('#work/1/ai/0/h0h0'),null);
+    assert.equal(plan.decode('#work/1/ai/0/hc'),null);
+  }
   console.log(cases.length+' bilingual JD checks and '+unrelated.length+' unrelated input checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1;});

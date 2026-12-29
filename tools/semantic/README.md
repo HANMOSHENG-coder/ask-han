@@ -29,9 +29,9 @@ node tools/semantic/check.cjs chromium
 node tools/semantic/check.cjs webkit
 ```
 
-也可以指定 `chrome` 或用环境变量 `BROWSER_PATH` 指向已有浏览器。测试在回环地址启动临时页面，检查按需加载、13 个问题的首位项目、索引边界、排序、并发、外部请求和资源加载失败后的重试。运行时间只反映本机环境。
+也可以指定 `chrome` 或用环境变量 `BROWSER_PATH` 指向已有浏览器。测试在回环地址启动临时页面，检查按需加载、15 个问题的首位项目、索引边界、排序、并发、外部请求和资源加载失败后的重试。运行时间只反映本机环境。
 
-修改 `facts.js` 后，核对 `build.mjs` 中每组示例问法与细节的顺序，再重新建库。索引含每个答案的向量数量和一组按顺序拼接的小端 Float32 向量。发布索引变更时同步更新建库脚本、Worker 和测试中的 `facts-1` 文件版本，并刷新 `semantic.js` 中的 Worker 版本以避开旧缓存。
+修改 `facts.js` 后，核对 `build.mjs` 中每组示例问法与细节的顺序，再重新建库。索引含每个答案的向量数量和一组按顺序拼接的小端 Float32 向量。发布索引变更时同步更新建库脚本、Worker 和测试中的 `facts-2` 文件版本，并刷新 `semantic.js` 中的 Worker 版本以避开旧缓存。
 
 ## 自托管文件
 

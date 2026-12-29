@@ -166,8 +166,8 @@ function prepareChat(){
   topics.replaceChildren();
   const items=folio.open?plan.items:[];
   const prompts=items.length?items.map((item,i)=>L('第'+(i+1)+'项 · '+P.describe(item).title,'Project '+(i+1)+' · '+P.describe(item).title)):
-    L(['做过哪些 AI 项目？','怎么验证用户需求？','工作室怎么获客？','毕业设计如何评估？','Ask Han 用了什么模型？'],
-      ['What AI projects have you built?','How did you validate user needs?','How did the studio get clients?','How did you evaluate clustering?','How does Ask Han work?']);
+    L(['做过哪些 AI 项目？','HanDocs 怎么评测？','怎么验证用户需求？','工作室怎么获客？','毕业设计如何评估？','Ask Han 用了什么模型？'],
+      ['What AI projects have you built?','How did you test HanDocs?','How did you validate user needs?','How did the studio get clients?','How did you evaluate clustering?','How does Ask Han work?']);
   prompts.forEach((label,i)=>topics.append(button(label,()=>ask(items.length?
     L('第'+(i+1)+'个项目，你具体做了什么？','What did you do on project '+(i+1)+'?'):label))));
   $('#starter h2').textContent=items.length?L('想细看哪一项？','Which project interests you?'):L('想了解我哪一面？','What would you like to know?');
@@ -225,6 +225,7 @@ function proof(item){
   }
   if(id==='ask')return button(L('试试其他岗位 ↗','Try another role ↗'),()=>launch('jd'),'lineLink');
   const dest={
+    handocs:[L('项目官网 ↗','Project website ↗'),$('#handocs a').href],
     birds:[L('阅读原文 ↗','Read the feature ↗'),$('#birds a').href],
     live:[L('看月全食 ↗','See the eclipse ↗'),galleryPage+'#eclipse'],
     photo:[L('个人画廊 ↗','Open gallery ↗'),galleryPage],
@@ -271,6 +272,10 @@ function visual(item){
       pause.setAttribute('aria-label',paused?L('播放','Play'):L('暂停','Pause'));
     };
     canvas.dataset.paused=String(reduceMotion.matches);setIcon();v.append(pause);
+  }else if(id==='handocs'){
+    const study=$('#handocs .hdStudy').cloneNode(true);
+    study.classList.remove('showRows');
+    v.append(study);
   }else if(id==='studio'){
     const deck=button('',()=>$('[data-photo="studio-cover"]').click(),'miniRack');
     deck.setAttribute('aria-label',L('查看毕业季宣传海报','Open graduation campaigns'));
@@ -301,6 +306,7 @@ function observePortfolio(){
   const visible=new IntersectionObserver(entries=>{
     entries.forEach(({target,isIntersecting})=>{
       target.classList.toggle('viewing',isIntersecting);
+      target.querySelector('.hdStudy')?.classList.toggle('showRows',isIntersecting);
       if(canvas&&target.contains(canvas)){vis=isIntersecting;syncFilm()}
     });
   },{root:scroll,threshold:.02});

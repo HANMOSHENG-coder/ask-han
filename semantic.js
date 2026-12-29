@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const src = document.currentScript?.src || document.baseURI;
-  const workerURL = new URL('vendor/semantic/worker.js?v=1', src);
+  const workerURL = new URL('vendor/semantic/worker.js?v=11', src);
   const jobs = new Map();
   let worker, loading, online = false, sequence = 0;
 

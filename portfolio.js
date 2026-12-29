@@ -26,16 +26,16 @@ const skills={
 };
 // First element is the strongest evidence. Further entries may complement it.
 const evidence={
-  ai:['ask','kit','degree'],automation:['kit','ask','router'],analysis:['degree'],
-  engineering:['degree','ask','router','kit'],research:['kit','studio'],planning:['ask','studio','birds','club'],
+  ai:['handocs','ask','kit','degree'],automation:['handocs','kit','ask','router'],analysis:['degree','handocs'],
+  engineering:['degree','ask','handocs','router','kit'],research:['kit','studio'],planning:['ask','studio','handocs','birds','club'],
   content:['birds','brand','photo'],photo:['photo','brand','birds','live','studio'],
   community:['club','birds'],teaching:['club'],coordination:['live','studio','birds','club'],
   sales:['studio','brand','photo'],growth:['club','studio']
 };
 const editorial={
-  ai:['ask','kit','degree'],product:['ask','studio','kit','degree'],
+  ai:['handocs','ask','kit','degree'],product:['ask','studio','kit','degree'],
   ops:['club','birds','studio'],content:['birds','photo','club','live'],
-  data:['degree','kit'],engineer:['degree','ask','router','kit'],
+  data:['degree','handocs','kit'],engineer:['degree','ask','handocs','router'],
   brand:['brand','photo','studio','birds'],project:['studio','live','club','birds']
 };
 const topics={
@@ -46,8 +46,8 @@ const topics={
 };
 const covers=['touch-sm','ridge','forest','look-up-sm','comet','dish'];
 const coverDefault={ai:0,product:3,ops:2,content:1,data:5,engineer:5,brand:4,project:3};
-const ids=['ask','degree','kit','router','studio','birds','club','brand','photo','live'];
-const short={ask:'a',degree:'d',kit:'k',router:'r',studio:'s',birds:'b',club:'c',brand:'p',photo:'f',live:'l'};
+const ids=['ask','degree','kit','router','studio','birds','club','brand','photo','live','handocs'];
+const short={ask:'a',degree:'d',kit:'k',router:'r',studio:'s',birds:'b',club:'c',brand:'p',photo:'f',live:'l',handocs:'h'};
 const keys=Object.keys(skills);
 const variants=id=>keys.filter(skill=>evidence[skill].includes(id));
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -68,8 +68,9 @@ function normalize(raw){
     .replace(/([\u4e00-\u9fff])[ \t]+(?=[\u4e00-\u9fff])/g,'$1').trim().slice(0,inputLimit);
 }
 const asIds=entries=>entries.map(e=>e.id);
-function rank(role,results,commerce=false){
-  const preference=commerce?['studio','brand']:editorial[role];
+function rank(role,results,commerce=false,platformWork=false){
+  const preferred=commerce?['studio','brand']:editorial[role];
+  const preference=platformWork?['handocs',...preferred.filter(id=>id!=='handocs')].slice(0,4):preferred;
   const focus=new Map();
   // Role priors are deliberately weak. Direct evidence from the description
   // outranks them, and unsupported requirements earn no points.
@@ -127,7 +128,10 @@ async function build(raw){
   if(role==='data'&&/清洗|预处理|非结构化|数据整理|clean (?:the )?data|preprocess/i.test(text)){
     if(!out.skills.some(s=>s.id==='automation'))out.skills.push({id:'automation',score:.6});
   }
-  const items=rank(role,out,commerce);
+  // A platform or document-specific role has direct evidence beyond the broad job family.
+  const platformWork=!commerce && ['ai','engineer','data','product'].includes(role) &&
+    /ai\s*(?:平台|产品|platform\b|product\b)|文档(?:数据|处理|解析|识别|智能|抽取)|档案数字化|扫描件|知识库|\b(?:ocr|pdf|document (?:ai|processing|parsing|extraction)|knowledge base)\b/i.test(text);
+  const items=rank(role,out,commerce,platformWork);
   if(!items.length)return null;
   return {role,cover:coverDefault[role],items,
     gaps:problems.filter(([re])=>re.test(text)).map(([,label])=>label)};
@@ -160,6 +164,13 @@ const angles={
     ai:L('我用 Cursor 辅助开发毕业设计，再用模拟数据检查分组结果。','I used Cursor to help build my capstone, then checked how it grouped simulated records.'),
     analysis:L('工作相似的毕业生去了哪些城市？我按岗位、单位类型和月薪分组，把城市留到最后比较。','Where do graduates in similar jobs go? I clustered by role, employer type and pay, then compared cities.'),
     engineering:L('我用 FAMD 处理类别和数值混合的数据，让用户按专业和毕业年份筛选样本，再查看聚类结果。','I used FAMD to handle mixed data and built filters for major and graduation year.')
+  },
+  handocs:{
+    ai:L('我把 MinerU 接进企业内网工作台。办公室电脑分担 PDF 识别任务，主机汇总 Markdown，并列出建议人工核对的原页。','I integrated MinerU into a local OCR platform. Office computers process pages in parallel. The host collects Markdown and flags pages for review.'),
+    planning:L('批量解析要兼顾资料权限和交付时间。我让管理员先清点页数，再按权限选设备，安排夜间任务。','I designed a workflow that lets administrators count pages, choose computers with appropriate access and schedule processing overnight.'),
+    automation:L('办公室电脑按排班领取 PDF 页面。主机按原目录汇总 Markdown，来不及处理的页面留到下个班次。','Office computers take pages during scheduled shifts. The host preserves the original folder structure in Markdown, and unfinished work resumes on the next shift.'),
+    engineering:L('原始 PDF 留在主机，获批设备在内网逐页识别。我用 100 个模拟客户端测试了任务分发和限速。','Source PDFs stay on the host. Approved devices receive individual pages over the local network. I tested dispatch and rate limits with 100 simulated clients.'),
+    analysis:L('我分开检查表格、字段和原句。100 页低清合成扫描件中，指定字段全部命中，原句却只有 90 页完全匹配。','I checked tables, fields and sentences separately. On 100 low-resolution synthetic scans, all selected fields matched, but only 90 reference sentences matched exactly.')
   },
   kit:{
     ai:L('我把教材整理流程做成 Codex Skill，从 PDF 生成分章笔记，再列出需要人工复核的原文页码。','My Codex skill turns PDF textbooks into chapter notes and flags the source pages to review.'),

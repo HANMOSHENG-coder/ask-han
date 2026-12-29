@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101112">
-<meta name="description" content="Han Xiang, a software engineering graduate based in Shanghai. Software projects, a campus photography business and editorial work.">
+<meta name="description" content="Han Xiang, a software engineering graduate based in Shanghai. HanDocs, Ask Han, studio work and photography.">
 <meta property="og:title" content="Han Xiang · Portfolio">
-<meta property="og:description" content="Software projects, studio work and photography by Han Xiang.">
+<meta property="og:description" content="HanDocs, Ask Han, analytics and photography by Han Xiang.">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/touch-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/en.html">
 <title>Han Xiang — Ask Han</title>
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="viewer.js?v=7"></script>
-<script defer src="main.js?v=10"></script>
+<script defer src="main.js?v=11"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=10"></script>
-<link rel="stylesheet" href="ask.css?v=10">
-<script defer src="facts.js?v=10"></script>
-<script defer src="portfolio.js?v=10"></script>
-<script defer src="match.js?v=10"></script>
-<script defer src="semantic.js?v=10"></script>
-<script defer src="ocr.js?v=10"></script>
-<script defer src="dialogue.js?v=10"></script>
-<script defer src="ask.js?v=10"></script>
+<script defer src="flow.js?v=11"></script>
+<script defer src="handocs.js?v=11"></script>
+<link rel="stylesheet" href="ask.css?v=11">
+<script defer src="facts.js?v=11"></script>
+<script defer src="portfolio.js?v=11"></script>
+<script defer src="match.js?v=11"></script>
+<script defer src="semantic.js?v=11"></script>
+<script defer src="ocr.js?v=11"></script>
+<script defer src="dialogue.js?v=11"></script>
+<script defer src="ask.js?v=11"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -62,9 +63,34 @@
     </div>
     <span class="scrollCue" aria-hidden="true"></span>
   </section>
-  <section class="scene" id="projects" aria-labelledby="projectTitle">
+  <section id="projects" aria-label="Projects">
+    <div class="scene" id="handocs" aria-labelledby="handocsTitle">
+      <div class="wrap sceneBody hdLayout">
+        <div class="hdIntro">
+          <small><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="hdMark" aria-hidden="true"><path d="M2 9.4 16 2v10.2L2 19.6zM20 23.8 34 16.4v10.2L20 34zM2 24 34 7.1v5.2L2 29.2z"/><path opacity=".42" d="m2 29.2 9.2 4.9 4.8-2.6v-9.7zM34 7.1 24.8 2.2 20 4.7v9.8z"/></svg> Independent project <i></i> 2.1 BETA</small>
+          <h2 id="handocsTitle">HanDocs</h2>
+          <h3>Overnight PDF processing</h3>
+          <p>Idle office computers process pages in parallel. PDFs stay on the host. Unfinished jobs resume the next night.</p>
+          <a class="lineLink" href="https://hanmosheng-coder.github.io/handocs/" target="_blank" rel="noopener">Project website <svg class="angle" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure class="hdStudy">
+          <figcaption>OCR benchmark<span>300 synthetic pages</span></figcaption>
+          <div class="hdGroups" aria-hidden="true">
+            <div><div class="hdPlot"></div>Tables</div>
+            <div><div class="hdPlot"></div>Technical text</div>
+            <div><div class="hdPlot"></div>Low-res scans</div>
+          </div>
+          <div class="hdResult">
+            <div><span>Flagged pages</span><b>40</b></div>
+            <div><span>Mismatches</span><b>10</b></div>
+          </div>
+          <p>All 10 mismatches were flagged. Each was a missing period in a low-resolution scan.</p>
+        </figure>
+      </div>
+    </div>
+    <div class="scene" id="engineering" aria-labelledby="projectTitle">
     <div class="wrap sceneBody">
-      <div class="heading" id="tech"><h2 id="projectTitle">Software projects</h2></div>
+      <div class="heading" id="tech"><h2 id="projectTitle">Other software projects</h2></div>
       <div class="mini" id="degree">
         <div class="research">
           <h3>Graduate destinations</h3>
@@ -97,6 +123,7 @@
         </div>
         <textarea readonly hidden id="prompt" aria-label="Demo prompt">Extract the attached Han-PDF-Skill.zip into a separate directory. Read README.md and the code. Install the dependencies in a Python 3.12 virtual environment. Run only the local mock example in demo.py. Do not upload files or call cloud services. Open notes/index.md and show the chapter notes and review checklist, including source page numbers for any possible omissions.</textarea><div id="notice" role="status"></div>
       </div>
+    </div>
     </div>
   </section>
   <section id="stories" aria-label="Experience">

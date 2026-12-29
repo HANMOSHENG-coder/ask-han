@@ -5,7 +5,7 @@
   const L = (zh,en) => english ? en : zh;
   const gallery = L('gallery.html','gallery-en.html');
   const targets = {
-    education:'#about', degree:'#degree', kit:'#kit', router:'#router', studio:'#studio',
+    education:'#about', handocs:'#handocs', degree:'#degree', kit:'#kit', router:'#router', studio:'#studio',
     birds:'#birds', club:'#club', brand:'#brand-work', photo:gallery, live:gallery+'#eclipse', ask:''
   };
   const byTarget = target => archive.find(row=>row[3]===target);
@@ -25,6 +25,7 @@
     return reply(lines.join(L('',' ')) || f.summary,id,semantic);
   }
   const patterns = {
+    handocs:/han\s*docs?\b|ocr.{0,8}(评测|测试|低清|复核|benchmark|quality)|企业(?:内网|版|文档)|私有集群|夜间排班|低清扫描|内网解析|文档解析平台|合成扫描|intranet|private cluster|low.resolution scan|office computers/,
     ask:/ask\s*han|这[个款]网站|截图识别|截图.{0,6}(上传|隐私|云端)|分享链接|语义检索|向量检索|岗位匹配|生成作品集|ocr|\bjd\b|this (site|website)|semantic search|job description/,
     degree:/毕业设计|毕设|就业|聚类|流向|轮廓系数|模拟记录|降维|famd|k.?means|capstone|thesis|cluster|graduate (employment|destination)|silhouette/,
     kit:/校读|文档|知识库|自动分章|试转|没能?成交|未成交|教材|讲义|公式|pdf|obsidian|markdown|codex|\brag\b|documents?|knowledge base|fell through|didn.?t (?:buy|close|sell)|lost (?:the )?(?:sale|deal)/,
@@ -38,11 +39,11 @@
     education:/学历|毕业于|哪个大学|毕业院校|学校背景|太原理工|现居|住在哪个城市|自我介绍|你是谁|哪年毕业|211|双一流|education|university|where (?:do you live|are you based)|who are you|introduce yourself/
   };
   const outcomes = {
-    degree:[3,4], kit:[0,4], birds:[2], studio:[3], router:[-1], brand:[0,1], club:[0,2],
+    handocs:[4,5], degree:[3,4], kit:[0,4], birds:[2], studio:[3], router:[-1], brand:[0,1], club:[0,2],
     live:[2], photo:[1,2], education:[0,1], ask:[4,5]
   };
   const roles = {
-    degree:[0,1], kit:[-1,2], studio:[-1], birds:[-1,0], club:[-1,1], router:[0,1],
+    handocs:[-1,1], degree:[0,1], kit:[-1,2], studio:[-1], birds:[-1,0], club:[-1,1], router:[0,1],
     live:[0,1], photo:[-1], brand:[-1], education:[1], ask:[-1,2]
   };
   function ordinal(q){
@@ -95,23 +96,35 @@
     if(/联系(?:你|韩享|方式|他|本人)|^联系[?。! ]*$|邮箱|邮件|找你|社交账号|contact (?:you|han)|^contact$|email|e-mail|get in touch|reach you|instagram|github/.test(q))return rowAnswer(byTarget('#contact'));
     if(/^(?:你好|您好|嗨|哈喽|hello|hi|hey)[!?.。 ]*$/.test(q))return rowAnswer(byTarget('#about'));
     const n=ordinal(q);
-    const list=items.length ? items : [{id:'degree'},{id:'router'},{id:'kit'}];
+    const list=items.length ? items : [{id:'handocs'},{id:'degree'},{id:'router'},{id:'kit'}];
     const hasNumber=n!==null && !/第\s*[一二三四五六七八九十\d]+\s*(页|名|年|次|组)|first.class/.test(q);
     if(hasNumber && !valid(list[n-1]?.id))return unknown();
     if(!hasNumber && /适合.{0,6}岗位|岗位.{0,4}匹配度|代表性|最推荐|strongest|why (?:should|hire)|fit (?:this|the) role/.test(q)){
-      const item=items.find(it=>valid(it.id)) || (valid('ask')?{id:'ask'}:{id:'degree'});
+      const item=items.find(it=>valid(it.id)) || list[0];
       const detail=window.HanPlan?.describe(item) || fact(item.id);
       return reply(detail.summary,item.id);
-    }
-    if(!hasNumber && valid('ask') && /做过.{0,5}ai *项目|ai *projects? (?:have you|did you)/.test(q)){
-      return reply(fact('ask').summary+L('我也做了一个 PDF 自动分章和校读工具。',' I also built a tool for splitting and checking PDF chapters.'),'ask',false,'#kit',byTarget('#kit')[2]);
     }
     const named=Object.keys(patterns).find(id=>valid(id)&&patterns[id].test(q));
     const result=/结果|成效|效果|产出|成果|数据如何|表现如何|有用吗|成绩|后来呢|后续呢|效果怎样|what happened next|and then|outcome|results?|impact|how did it go/.test(q);
     const role=/分工|贡献|具体做|负责|你做了什么|扮演|your role|contribut|what did you do|responsib|your part/.test(q);
     const follow=/它|这个|那[个次]|该项目|其中|还有呢|继续|具体|展开|然后呢|为什么|如何评估|怎么评估|评价|准确率|接了几单|怎么做的|遇到|\b(it|its|this|that|more|why|evaluate|how many|your role)\b/.test(q);
-    const id=hasNumber ? list[n-1].id : named || ((result||role||follow) && valid(last) ? last : null);
+    const docsFollow=last==='handocs' && (!named||named==='ask'||named==='kit') &&
+      /官网|链接|外网|原件|上传|网址|为什么|评测|验证|识别|复核|核对|样本|低清|内网|调度|权限|部署|版本|下载|试用|引擎|夜间|website|link|url|original|upload|ocr|test|review|deploy|download|model|dispatch|offline/.test(q) &&
+      !/ask\s*han|招聘|截图|职[位务]|skill|个人知识库|screenshot|job description/.test(q);
+    const id=hasNumber ? list[n-1].id : docsFollow ? last : named || ((result||role||follow) && valid(last) ? last : null);
     const evaluation=/评估|评价|评测|准确|精度|误差|准确率|evaluate|metric|accuracy|accurate|validation/.test(q);
+    if(id==='handocs'){
+      if(/真实客户|真实订单|客户数量|落地客户|商业化|客户案例|付费客户|实际部署|user base|paying (?:clients|customers)|production deployment|real (?:clients|orders|customers)/.test(q))return noMetric();
+      if(/官网|链接|网址|website|link|url/.test(q))return reply(fact(id).summary,id,false,'https://hanmosheng-coder.github.io/handocs/',L('项目官网','Project website'));
+      if(/多少台|模拟客户端|性能|吞吐|压测|并发|throughput|load test|how many (?:computers|clients|devices)|physical machines/.test(q))return excerpt(id,[7]);
+      if(/下载|安装|试用|上线|版本|发布|阶段|离线|download|install|beta|release|available|offline/.test(q))return reply(fact(id).details[6],id,false,'https://hanmosheng-coder.github.io/handocs/enterprise.html#download',L('企业版下载','Enterprise downloads'));
+      if(/隐私|保密|权限|原件|上传|外传|外网|privacy|permissions|access|uploaded|leave the|original (?:files|pdf)/.test(q))return excerpt(id,[2]);
+      if(/夜间|排班|续跑|没跑完|中断|overnight|resume|shift|schedule/.test(q))return excerpt(id,[3]);
+      if(/区别|前身|原型|需求|痛点|为什么做|动机|场景|为什么开发|why .*build|need|inspiration|difference/.test(q))return excerpt(id,[0,1]);
+      if(evaluation || /样本|验证|复核|低清|标注|校验|测试结果|差异|错字|标点|漏字|怎么测|多少页|quality|check|test|review|benchmark|evaluat|error|how many pages/.test(q))return excerpt(id,[4,5]);
+      if(/技术|引擎|模型|原理|架构|怎么做的|调度|如何实现|model|architecture|how .*work|engine|dispatch/.test(q))return excerpt(id,[1,2]);
+      if(!hasNumber&&!role&&!result&&named==='handocs')return rowAnswer(byTarget('#handocs'));
+    }
     if(id==='education' && named)return rowAnswer(byTarget('#about'));
     if(!id && /报价|定价|客单|what .*charge/.test(q))return noMetric();
     if(id==='degree' && /哪个城市|城市|city|cities/.test(q))return excerpt(id,[-1,2]);

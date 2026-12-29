@@ -37,10 +37,11 @@ async function run(){
       }
       return examples;
     });
-    for(const [role,primary] of [['ai','ask'],['content','birds'],['data','degree']]){
+    for(const [role,primary] of [['ai','handocs'],['content','birds'],['data','degree']]){
       assert.equal(shots[role].role,role);assert.equal(shots[role].items[0].id,primary);
       console.log(role,shots[role].hash);
     }
+    assert.deepEqual(await p.evaluate(()=>HanPlan.decode('#work/1/ai/0/a0k4d2').items.map(i=>i.id)),['ask','kit','degree']);
     await p.click('#jdClear');
     const png=await p.evaluate(()=>{
       const canvas=document.createElement('canvas');canvas.width=1150;canvas.height=460;
@@ -60,6 +61,10 @@ async function run(){
     assert(!(await p.innerText('#folio')).includes(privateMarker));
     const cases=()=>p.locator('#folio [data-case]').evaluateAll(nodes=>nodes.map(n=>n.dataset.case));
     const order=await cases();assert(order.length>=2);
+    assert.equal(order[0],'handocs');
+    const han=p.locator('.workRow[data-case=handocs]');
+    assert.equal(await han.locator('.lineLink').getAttribute('href'),'https://hanmosheng-coder.github.io/handocs/');
+    assert.equal(await han.locator('.hdStudy .hdPlot circle').count(),300);
     await p.click('#folioEdit');await p.click('.coverStrip button:nth-child(3)');
     const down=p.locator('.editRow').first().locator('button').nth(1);
     if(await down.isEnabled())await down.click();
@@ -80,6 +85,11 @@ async function run(){
       await p.locator('#answer p').nth(count).waitFor();
       return p.locator('#answer p').last().innerText();
     };
+    assert.match(await send('做过哪些 AI 项目？'),/HanDocs.*Ask Han/);
+    assert.match(await send('HanDocs 怎么评测？'),/300 页合成.*10 页.*40 页/);
+    assert.match(await send('原件需要上传外网吗？'),/留在主机/);
+    assert.match(await send('官网链接？'),/HanDocs/);
+    assert.match(await send('HanDocs 多少客户在用？'),/核实/);
     assert.match(await send('毕业设计如何评估？'),/0.406/);
     assert.match(await send('他的身份证号码'),/私人/);
     assert.match(await send('工作室营收多少？'),/核实/);
@@ -96,6 +106,8 @@ async function run(){
     await second.waitForSelector('#folio[open]');
     assert.deepEqual(await second.locator('#folio [data-case]').evaluateAll(nodes=>nodes.map(n=>n.dataset.case)),edited);
     assert.equal(await second.inputValue('#jdText'),'');
+    assert.match(await second.locator('.workRow[data-case=handocs]').innerText(),/300 synthetic pages/);
+    assert.match(await second.evaluate(async()=>(await HanDialogue.answer('How did you test HanDocs?')).body),/300 synthetic pages/);
     await second.click('#folioClose');await second.click('[data-ask]');
     await second.click('[data-sample=data]');await second.click('#generate');
     await second.waitForSelector('#folio canvas');

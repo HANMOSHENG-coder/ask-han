@@ -16,6 +16,17 @@ const prompts = {
     ['毕业设计的数据从哪里来？', '学生样本是真实的吗？', '聚类结果各有多少人？'],
     ['怎么评价分组效果？', '聚类效果指标与局限', '轮廓系数代表预测准确率吗？', '如何评估聚类算法的表现？']
   ],
+  handocs: [
+    ['HanDocs 是什么？', '做过什么企业文档解析平台？', '怎么利用办公室电脑批量识别档案？'],
+    ['为什么从个人 PDF 工具做成 HanDocs？', '做这个内网产品的动机是什么？'],
+    ['你负责 HanDocs 的哪些部分？', '识别引擎用了哪个模型？', '如何给办公室的设备调度和分配任务？'],
+    ['公司内部文件不允许上传怎么办？', '如何避免原始资料传出内网？', '算力节点看到的是整份文档吗？'],
+    ['如何利用夜间空闲时间处理大量文件？', '晚上跑不完怎么办？'],
+    ['OCR 如何验证低清扫描件的识别效果？', '300 页评测发现哪些问题？', '表格字段与原句的质量对比'],
+    ['HanDocs 要人工核对哪些页面？', '复核提示有没有漏掉错误页？', '逐页校验为什么不能说明全文准确率？'],
+    ['HanDocs 在哪里下载？', '可以完全离线安装吗？', '企业版到什么阶段？'],
+    ['同时跑过多少台电脑？', '几台真实设备参与了调度测试？', '集群规模怎么验证的？']
+  ],
   kit: [
     ['你做过哪些文档自动化工具？', 'PDF 转 Markdown 的 Skill 做什么？', '个人知识库和 RAG 文档预处理', '个人知识库工具的特点'],
     ['这个工具实际处理了多少份资料？', '你的知识库有多大？', '文档转换的使用规模'],
@@ -105,6 +116,6 @@ for (const [id, {zh}] of Object.entries(facts)) {
     }
   }
 }
-writeFileSync(new URL('facts-1.json', base), JSON.stringify(rows) + '\n');
-writeFileSync(new URL('facts-1.bin', base), Buffer.concat(vectors));
+writeFileSync(new URL('facts-2.json', base), JSON.stringify(rows) + '\n');
+writeFileSync(new URL('facts-2.bin', base), Buffer.concat(vectors));
 console.log('Indexed', rows.length, 'answers with', vectors.length, 'vectors.');

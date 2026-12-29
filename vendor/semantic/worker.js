@@ -18,7 +18,7 @@ async function gunzip(name) {
 async function initialize() {
   const [wasm, model, vocab, rows, bytes] = await Promise.all([
     gunzip('ort-wasm.bin'), gunzip('bge-q8.bin'), asset('vocab.txt').then(r => r.text()),
-    asset('facts-1.json').then(r => r.json()), asset('facts-1.bin').then(r => r.arrayBuffer())
+    asset('facts-2.json').then(r => r.json()), asset('facts-2.bin').then(r => r.arrayBuffer())
   ]);
   const encode = await openEncoder(wasm, model, vocab);
   const search = createSearch(encode, rows, new Float32Array(bytes));

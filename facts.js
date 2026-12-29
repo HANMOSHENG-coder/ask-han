@@ -31,6 +31,42 @@ window.HanFacts = {
     }
   },
 
+  // HanDocs 2.1 preview. The benchmark uses synthetic pages, not customer files.
+  handocs: {
+    zh: {
+      title: 'HanDocs',
+      role: '内网文档解析平台 · 2.1 测试版',
+      summary: '我做了 HanDocs，让办公室的电脑在内网分担 PDF 识别任务。原件留在主机，结果按原目录整理成 Markdown，便于逐页核对。',
+      details: [
+        '我用自己的 PDF 工具整理了 50 多份教材和讲义。有人来询价时，我发现批量处理还得考虑 API 排队和资料能否外传。',
+        '我把设备审批、按页派发和原页核对做进了工作台。文字识别使用 MinerU。',
+        '管理员按资料权限分组。原始 PDF 留在主机，获批设备只接收分配给自己的完整页图。',
+        '管理员可以指定夜间时段。到点后主机停止派发新页，未完成的任务下个班次继续。',
+        '我用 300 页合成资料分别检查表格、字段和原句。在 100 页低清扫描件中，指定字段全部命中，但 OCR 在 10 页中漏掉了句末标点。',
+        '系统提示复核 40 页，覆盖了这 10 页。评测只核对标注项，无法推算整篇文档的准确率。',
+        '官网提供 2.1 联网测试版。首次安装要联网获取运行组件，模型就绪后可在内网解析。',
+        'Mac 上验证了样例解析和导出。调度测试用了 100 个模拟客户端，百台真机的处理速度还需实测。'
+      ],
+      metric: '按页派发 · 跨班续跑'
+    },
+    en: {
+      title: 'HanDocs',
+      role: 'Local network OCR platform · 2.1 beta',
+      summary: 'I built HanDocs to share PDF processing across office computers. Original files stay on the host. The output mirrors the source folders and includes Markdown and a page review list.',
+      details: [
+        'I used my PDF tool on over 50 textbooks and handouts. A request for a batch quote made me consider API queues and whether documents could leave the office.',
+        'I designed the workflow for device approval, page assignment and review against the original. MinerU handles text recognition.',
+        'Administrators group devices by access level. Original PDFs stay on the host. Approved computers see full images of their assigned pages only.',
+        'The host stops assigning new pages at the end of each scheduled window. Unfinished jobs resume on the next shift.',
+        'I checked tables, fields and sentences on 300 synthetic pages. All selected fields matched on the 100 low-resolution scans, but OCR dropped the final period in 10 sentences.',
+        'The review list flagged 40 pages, including all 10 with those differences. These checks cover selected annotations and cannot measure full-text accuracy.',
+        'The 2.1 beta is available on the website. Initial setup requires internet access. Once the model is ready, documents can be processed on the local network.',
+        'I verified sample processing and export on Mac. Scheduling tests used 100 simulated clients. Throughput on 100 physical machines is still unverified.'
+      ],
+      metric: 'Page scheduling · Job recovery'
+    }
+  },
+
   // index.html#kit, main.js (automation, demand and review answers)
   kit: {
     zh: {

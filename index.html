@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101112">
-<meta name="description" content="韩享，太原理工大学软件工程本科。软件开发、工作室经营、校园媒体运营与天文摄影。">
+<meta name="description" content="韩享，太原理工大学软件工程本科。HanDocs 文档解析平台、Ask Han、工作室经营与天文摄影。">
 <meta property="og:title" content="HAN XIANG · 韩享的个人档案">
-<meta property="og:description" content="韩享的技术项目、工作室经营与内容运营经历。">
+<meta property="og:description" content="HanDocs、Ask Han、数据分析与摄影工作室经历。">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/ask-han/images/touch-sm.webp">
 <meta property="og:url" content="https://hanmosheng-coder.github.io/ask-han/">
 <title>韩享 HAN XIANG — Ask Han</title>
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="viewer.js?v=7"></script>
-<script defer src="main.js?v=10"></script>
+<script defer src="main.js?v=11"></script>
 <script defer src="rack.js?v=7"></script>
-<script defer src="flow.js?v=10"></script>
-<link rel="stylesheet" href="ask.css?v=10">
-<script defer src="facts.js?v=10"></script>
-<script defer src="portfolio.js?v=10"></script>
-<script defer src="match.js?v=10"></script>
-<script defer src="semantic.js?v=10"></script>
-<script defer src="ocr.js?v=10"></script>
-<script defer src="dialogue.js?v=10"></script>
-<script defer src="ask.js?v=10"></script>
+<script defer src="flow.js?v=11"></script>
+<script defer src="handocs.js?v=11"></script>
+<link rel="stylesheet" href="ask.css?v=11">
+<script defer src="facts.js?v=11"></script>
+<script defer src="portfolio.js?v=11"></script>
+<script defer src="match.js?v=11"></script>
+<script defer src="semantic.js?v=11"></script>
+<script defer src="ocr.js?v=11"></script>
+<script defer src="dialogue.js?v=11"></script>
+<script defer src="ask.js?v=11"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -62,9 +63,34 @@
     </div>
     <span class="scrollCue" aria-hidden="true"></span>
   </section>
-  <section class="scene" id="projects" aria-labelledby="projectTitle">
+  <section id="projects" aria-label="项目">
+    <div class="scene" id="handocs" aria-labelledby="handocsTitle">
+      <div class="wrap sceneBody hdLayout">
+        <div class="hdIntro">
+          <small><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="hdMark" aria-hidden="true"><path d="M2 9.4 16 2v10.2L2 19.6zM20 23.8 34 16.4v10.2L20 34zM2 24 34 7.1v5.2L2 29.2z"/><path opacity=".42" d="m2 29.2 9.2 4.9 4.8-2.6v-9.7zM34 7.1 24.8 2.2 20 4.7v9.8z"/></svg> 个人项目 <i></i> 2.1 BETA</small>
+          <h2 id="handocsTitle">HanDocs</h2>
+          <h3>让办公室的电脑一起解析文档</h3>
+          <p>PDF 原件留在主机，内网空闲电脑按页并行识别。当晚没处理完的任务，下一晚自动继续。</p>
+          <a class="lineLink" href="https://hanmosheng-coder.github.io/handocs/" target="_blank" rel="noopener">项目官网 <svg class="angle" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure class="hdStudy">
+          <figcaption>OCR 评测<span>300 页合成样本</span></figcaption>
+          <div class="hdGroups" aria-hidden="true">
+            <div><div class="hdPlot"></div>表格记录</div>
+            <div><div class="hdPlot"></div>技术说明</div>
+            <div><div class="hdPlot"></div>低清扫描</div>
+          </div>
+          <div class="hdResult">
+            <div><span>建议复核页</span><b>40</b></div>
+            <div><span>其中有差异</span><b>10</b></div>
+          </div>
+          <p>原句比对发现的 10 处漏标点，全部出现在复核清单中。</p>
+        </figure>
+      </div>
+    </div>
+    <div class="scene" id="engineering" aria-labelledby="projectTitle">
     <div class="wrap sceneBody">
-      <div class="heading" id="tech"><h2 id="projectTitle">工程项目</h2></div>
+      <div class="heading" id="tech"><h2 id="projectTitle">其他工程项目</h2></div>
       <div class="mini" id="degree">
         <div class="research">
           <h3>毕业生就业流向分析</h3>
@@ -97,6 +123,7 @@
         </div>
         <textarea readonly hidden id="prompt" aria-label="试用指令">请使用我附上的 Han-PDF-Skill.zip。解压到独立目录，阅读 README.md 和代码，在 Python 3.12 虚拟环境安装依赖。只运行 demo.py 中的本地模拟样例，不上传文件，不调用云端解析。打开生成的 notes/index.md，展示分章笔记和校读清单，并指出疑似遗漏内容对应的原页码。</textarea><div id="notice" role="status"></div>
       </div>
+    </div>
     </div>
   </section>
   <section id="stories" aria-label="经历">

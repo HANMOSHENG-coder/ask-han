@@ -6,6 +6,8 @@ const {resolve} = require('node:path');
 const assert = require('node:assert/strict');
 const base = resolve(__dirname, '../..');
 const samples = [
+  ['handocs', '企业内网怎么调度办公室的空闲电脑来解析 PDF？'],
+  ['handocs', 'HanDocs 的低清扫描件测试发现了哪些差异？'],
   ['education', '本科读的是什么专业？'],
   ['degree', '学校的去向分析里聚类效果如何？'],
   ['kit', '客户为啥没买你的文档转换服务？'],
@@ -30,7 +32,7 @@ const server = createServer((req,res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.end('<link rel=icon href="data:,"><script src="./facts.js"></script><script src="./semantic.js"></script>');
   }
-  if (failNext && path === '/vendor/semantic/facts-1.bin') {
+  if (failNext && path === '/vendor/semantic/facts-2.bin') {
     failNext = false;
     return res.writeHead(503).end();
   }

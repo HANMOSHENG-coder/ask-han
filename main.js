@@ -143,7 +143,8 @@ $('#copy').onclick = async () => {
 // Curated answers for exact questions and the offline fallback.
 const archive=english ? [
  ['introduce aboutyou hanxiang whoareyou education university degree college shanghai based located','I’m Han Xiang. I graduated from Taiyuan University of Technology in 2025 with a degree in software engineering. I’m based in Shanghai.','About me','#about'],
- ['project built build develop software engineering technical code coding programming','I built a graduate employment dashboard, an iOS home network widget and a tool that organizes PDF documents into Markdown notes.','Software projects','#projects'],
+ ['project built build develop software engineering technical code coding programming','I built HanDocs for local document processing, Ask Han for role-specific portfolios, a graduate employment dashboard, an iOS network widget and a PDF study tool.','Software projects','#projects'],
+ ['handocs mineru intranet dispatch enterprise','HanDocs distributes PDF pages to approved computers on a local network and returns Markdown and a review list.','Explore HanDocs','#handocs'],
  ['pdf trial try tool skill obsidian rag knowledgebase document automation codex markdown notes download','I used this skill to process 50+ textbooks and handouts. It can resume interrupted jobs and flag missing text or equations. You can try the included example offline.','Try the skill','#kit'],
  ['widget router network ios openwrt scriptable restapi javascript','My iOS widget uses JavaScript and Scriptable to show router status and remaining data allowance through a REST API.','Home network widget','#router'],
  ['thesis capstone graduationproject employment graduate cluster python chart echarts analysis visualization famd kmeans k-means silhouette','The dashboard filters by major and graduation year. I used FAMD to combine job categories and salaries, applied K-Means and hierarchical clustering, and evaluated the results with silhouette scores. The demo uses simulated records to compare destinations.','View the project','#degree'],
@@ -158,7 +159,8 @@ const archive=english ? [
  ['contact email reach github instagram social xiaohongshu hire getintouch','Email me at hanmosheng@gmail.com or send me a message on Instagram or Xiaohongshu.','Contact','#contact']
 ] : [
  ['教育 学历 学校 211 双一流 本科 专业 毕业于 太原理工 上海 哪里 城市 自我介绍 你是谁 关于你 介绍一下','我叫韩享，2025 年毕业于太原理工大学（211 工程、双一流），软件工程本科，现居上海。我做过软件开发和校媒运营，也经营过三年摄影工作室。','个人简介','#about'],
- ['项目 技术 软件 编程 工程师 开发 实践 做过哪些软件项目 工程 人工智能 ai','我用 Cursor 辅助开发了毕业生就业流向分析系统，还做了 iOS 家庭网络组件和一个能自动整理长篇 PDF 的 Codex Skill。','查看技术实践','#projects'],
+ ['项目 技术 软件 编程 工程师 开发 实践 做过哪些软件项目 工程 人工智能 ai','我做了内网文档解析平台 HanDocs、岗位匹配工具 Ask Han、毕业生就业流向分析系统、iOS 家庭网络组件和 PDF 整理工具。','查看技术实践','#projects'],
+ ['handocs mineru 企业内网 派发 私有集群','HanDocs 让获批的电脑在内网逐页识别 PDF，主机汇总 Markdown 和复核清单。','查看 HanDocs','#handocs'],
  ['工具 pdf 解析 笔记 知识库 讲义 文档 知识管理 obsidian 自动化 codex skill 试用 下载 复制 rag markdown 校读','我用这个 Skill 处理过 50 多份教材和讲义。它能自动拆分长文档、断点续跑、按章整理图文，并把导出时可能漏掉的段落和公式列在校读清单里。下载包中有可离线运行的模拟样例。','试用 PDF 自动化工具','#kit'],
  ['手机 家庭 网络 路由 router ios openwrt scriptable 小组件 javascript 面板','我用 JavaScript 和 Scriptable 做了一个 iOS 组件，通过 REST API 读取 OpenWrt 路由器状态和套餐余量。','家庭网络组件','#router'],
  ['毕设 毕业设计 就业数据 数据分析 可视化 聚类 就业 流向 cursor echarts python famd kmeans k-means 轮廓系数 降维','系统支持按专业和毕业年份筛选样本。用 FAMD 对岗位类别、薪资等混合特征降维，支持 K-Means 和层次聚类。用轮廓系数评估聚类质量，再比较各组的就业去向。这次演示使用模拟数据。','查看毕业设计','#degree'],
@@ -177,6 +179,7 @@ const archive=english ? [
 function specificAnswer(query){
   const q=query.toLowerCase().replace(/[’']/g,'');
   const local=(cn,en)=>english?en:cn;
+  if(/han\s*docs?\b|企业内网|私有集群/.test(q))return archive.find(row=>row[3]==='#handocs');
   if(/(工作室|毕业照|studio|shoots?).*(订单|几单|多少|orders?|clients?|bookings?)|how many (shoots|bookings)/.test(q)){
     return archive.find(row=>row[3]==='#studio');
   }
@@ -213,8 +216,8 @@ function specificAnswer(query){
   }
   if(/转化率|增长率|营收|利润|收入|付费率|成本多少|转化数据|销售额|conversion rate|revenue|profit|growth rate/.test(q))return null;
   if(/ai\s*(产品|工具|运营|应用|项目)|人工智能|\bai (tools?|projects?|products?|operations?)\b/.test(q)){
-    return local(['','我把自己整理学习资料的流程做成了一个 Codex Skill。它能批量拆分、解析 PDF，按章整理图文，再标记疑似遗漏的段落和公式。','查看工具','#kit'],
-      ['','I made a Codex skill for my study library. It splits and parses PDFs, organizes text and images by chapter, and flags possible omissions for review.','See the tool','#kit']);
+    return local(['','我做了两个 AI 产品。HanDocs 让内网电脑分担文档识别任务。Ask Han 识别招聘截图，为面试官挑选相关作品。','查看 HanDocs','#handocs'],
+      ['','I built HanDocs to share OCR tasks across an office network, and Ask Han to match my projects to job descriptions and screenshots.','Explore HanDocs','#handocs']);
   }
   return undefined;
 }
