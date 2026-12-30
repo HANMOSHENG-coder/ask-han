@@ -13,12 +13,12 @@
 <link rel="alternate" hreflang="zh-CN" href="https://hanmosheng-coder.github.io/ask-han/index.html">
 <link rel="alternate" hreflang="en" href="https://hanmosheng-coder.github.io/ask-han/en.html">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script defer src="viewer.js?v=7"></script>
 <script defer src="main.js?v=11"></script>
 <script defer src="rack.js?v=7"></script>
 <script defer src="flow.js?v=11"></script>
-<script defer src="handocs.js?v=11"></script>
+<script defer src="handocs.js?v=12"></script>
 <link rel="stylesheet" href="ask.css?v=11">
 <script defer src="facts.js?v=11"></script>
 <script defer src="portfolio.js?v=11"></script>
@@ -26,7 +26,7 @@
 <script defer src="semantic.js?v=11"></script>
 <script defer src="ocr.js?v=11"></script>
 <script defer src="dialogue.js?v=11"></script>
-<script defer src="ask.js?v=11"></script>
+<script defer src="ask.js?v=12"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
@@ -73,19 +73,7 @@
           <p>Idle office computers process pages in parallel. PDFs stay on the host. Unfinished jobs resume the next night.</p>
           <a class="lineLink" href="https://hanmosheng-coder.github.io/handocs/" target="_blank" rel="noopener">Project website <svg class="angle" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <figure class="hdStudy">
-          <figcaption>OCR benchmark<span>300 synthetic pages</span></figcaption>
-          <div class="hdGroups" aria-hidden="true">
-            <div><div class="hdPlot"></div>Tables</div>
-            <div><div class="hdPlot"></div>Technical text</div>
-            <div><div class="hdPlot"></div>Low-res scans</div>
-          </div>
-          <div class="hdResult">
-            <div><span>Flagged pages</span><b>40</b></div>
-            <div><span>Mismatches</span><b>10</b></div>
-          </div>
-          <p>All 10 mismatches were flagged. Each was a missing period in a low-resolution scan.</p>
-        </figure>
+        <handocs-flow role="group" aria-label="HanDocs sends pages to computers and servers for parallel processing, then collects the results in page order."></handocs-flow>
       </div>
     </div>
     <div class="scene" id="engineering" aria-labelledby="projectTitle">

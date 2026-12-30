@@ -273,9 +273,8 @@ function visual(item){
     };
     canvas.dataset.paused=String(reduceMotion.matches);setIcon();v.append(pause);
   }else if(id==='handocs'){
-    const study=$('#handocs .hdStudy').cloneNode(true);
-    study.classList.remove('showRows');
-    v.append(study);
+    // A fresh player shares the artwork, not the main page's play state.
+    v.append($('#handocs handocs-flow').cloneNode(false));
   }else if(id==='studio'){
     const deck=button('',()=>$('[data-photo="studio-cover"]').click(),'miniRack');
     deck.setAttribute('aria-label',L('查看毕业季宣传海报','Open graduation campaigns'));
@@ -306,7 +305,6 @@ function observePortfolio(){
   const visible=new IntersectionObserver(entries=>{
     entries.forEach(({target,isIntersecting})=>{
       target.classList.toggle('viewing',isIntersecting);
-      target.querySelector('.hdStudy')?.classList.toggle('showRows',isIntersecting);
       if(canvas&&target.contains(canvas)){vis=isIntersecting;syncFilm()}
     });
   },{root:scroll,threshold:.02});

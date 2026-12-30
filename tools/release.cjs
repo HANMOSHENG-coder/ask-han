@@ -64,7 +64,17 @@ async function run(){
     assert.equal(order[0],'handocs');
     const han=p.locator('.workRow[data-case=handocs]');
     assert.equal(await han.locator('.lineLink').getAttribute('href'),'https://hanmosheng-coder.github.io/handocs/');
-    assert.equal(await han.locator('.hdStudy .hdPlot circle').count(),300);
+    const network=han.locator('handocs-flow');
+    assert.equal(await network.locator('.unit').count(),6);
+    await network.scrollIntoViewIfNeeded();
+    const packet=network.locator('.bundle');
+    await p.waitForFunction(start=>document.querySelector('#folio handocs-flow .bundle').getAttribute('transform')!==start,
+      await packet.getAttribute('transform'));
+    await network.getByRole('button',{name:'暂停 HanDocs 动画'}).click();
+    const still=await packet.getAttribute('transform');
+    await p.waitForTimeout(130);
+    assert.equal(await packet.getAttribute('transform'),still);
+    await network.getByRole('button',{name:'播放 HanDocs 动画'}).click();
     await p.click('#folioEdit');await p.click('.coverStrip button:nth-child(3)');
     const down=p.locator('.editRow').first().locator('button').nth(1);
     if(await down.isEnabled())await down.click();
@@ -106,7 +116,9 @@ async function run(){
     await second.waitForSelector('#folio[open]');
     assert.deepEqual(await second.locator('#folio [data-case]').evaluateAll(nodes=>nodes.map(n=>n.dataset.case)),edited);
     assert.equal(await second.inputValue('#jdText'),'');
-    assert.match(await second.locator('.workRow[data-case=handocs]').innerText(),/300 synthetic pages/);
+    const englishFlow=second.locator('.workRow[data-case=handocs] handocs-flow');
+    assert.match(await englishFlow.getAttribute('aria-label'),/parallel processing/);
+    assert.equal(await englishFlow.locator('.unit').count(),6);
     assert.match(await second.evaluate(async()=>(await HanDialogue.answer('How did you test HanDocs?')).body),/300 synthetic pages/);
     await second.click('#folioClose');await second.click('[data-ask]');
     await second.click('[data-sample=data]');await second.click('#generate');
